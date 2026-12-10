@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查詢台灣 J-POP 演唱會的演出場次、地點與售票時程。">
+  <meta name="theme-color" content="#131311">
+  <title>台灣 J-POP 演唱會活動表</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#schedule">跳至演出列表</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top" aria-label="J-POP LIVE Taiwan 首頁">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>J-POP LIVE <span class="brand-region">TAIWAN</span></span>
+      </a>
+      <nav aria-label="頁面導覽">
+        <a href="#schedule">演出列表</a>
+        <a href="#sources">資料來源</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="shell hero-content">
+        <p class="hero-kicker">TAIWAN CONCERT CALENDAR</p>
+        <h1 id="page-title"><span>J-POP</span> 演唱會活動表</h1>
+        <p class="hero-copy">查詢日本藝人在台演出、售票時程與官方購票資訊。</p>
+      </div>
+    </section>
+
+    <section class="shell schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="section-heading">
+        <h2 id="schedule-title">演出列表</h2>
+        <p class="timezone">台灣時間 <span class="timezone-offset">UTC+8</span> <span class="timezone-note">（依你電腦上的時間計算）</span></p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="status-filters" role="group" aria-label="依活動狀態篩選">
+          <button type="button" data-status="all" aria-pressed="true">全部活動</button>
+          <button type="button" data-status="on-sale" aria-pressed="false">已開賣</button>
+          <button type="button" data-status="upcoming" aria-pressed="false">即將開賣</button>
+          <button type="button" data-status="sales-ended" aria-pressed="false">售票截止</button>
+          <button type="button" data-status="ended" aria-pressed="false">演出結束</button>
+        </div>
+        <div class="input-filters">
+          <label class="search-field">
+            <span class="sr-only">搜尋藝人、演出或場地</span>
+            <input id="search" type="search" placeholder="搜尋藝人、演出或場地" autocomplete="off">
+          </label>
+          <label class="select-field" for="platform">
+            <span id="platform-label" class="sr-only">售票平台</span>
+            <select id="platform" aria-labelledby="platform-label">
+              <option value="all">全部平台</option>
+              <option value="kktix">KKTIX</option>
+              <option value="ticketplus">Ticket Plus 遠大</option>
+              <option value="kham">寬宏售票</option>
+              <option value="era">年代售票</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <p id="result-count" role="status">載入活動資料中…</p>
+        <button type="button" id="reset-filters" class="text-button" hidden>清除篩選</button>
+      </div>
+      <div id="event-list" aria-busy="true"></div>
+      <noscript><p class="empty">請啟用 JavaScript 以查看演出列表與即時售票狀態。</p></noscript>
+    </section>
+  </main>
+
+  <footer class="footer" id="sources">
+    <div class="shell footer-inner">
+      <div>
+        <h2>資料來源</h2>
+        <p class="source-note">售票及演出異動以各平台公告為準。</p>
+        <p class="source-note" id="updated-at"></p>
+      </div>
+      <ul class="source-links">
+        <li><a href="https://kktix.cc/" target="_blank" rel="noopener noreferrer">KKTIX</a></li>
+        <li><a href="https://ticketplus.com.tw/" target="_blank" rel="noopener noreferrer">Ticket Plus 遠大</a></li>
+        <li><a href="https://kham.com.tw/application/utk01/UTK0101_03.aspx" target="_blank" rel="noopener noreferrer">寬宏售票</a></li>
+        <li><a href="https://ticket.com.tw/application/utk01/utk0101_.aspx" target="_blank" rel="noopener noreferrer">年代售票</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <template id="event-template">
+    <li class="event-row">
+      <div class="event-date">
+        <time class="event-day"></time>
+        <span class="event-hour"></span>
+      </div>
+      <div class="event-name">
+        <span class="event-artist"></span>
+        <h4 class="event-title"></h4>
+        <span class="event-organizer"></span>
+      </div>
+      <div class="event-place">
+        <span class="mobile-label">場地</span>
+        <span class="event-venue"></span>
+      </div>
+      <div class="event-sales">
+        <span class="sale-status"></span>
+        <span class="sale-countdown" hidden></span>
+        <span class="sale-range"></span>
+        <span class="sale-note" hidden></span>
+      </div>
+      <div class="event-action">
+        <a class="ticket-link" target="_blank" rel="noopener noreferrer">售票資訊</a>
+        <span class="event-platform"></span>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
