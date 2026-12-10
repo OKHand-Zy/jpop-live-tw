@@ -9,6 +9,7 @@ const sourceDomains = {
   kham: ["kham.com.tw"],
   era: ["ticket.com.tw"],
   ibon: ["ticket.ibon.com.tw"],
+  tixcraft: ["tixcraft.com"],
 };
 
 function isRecord(value) {

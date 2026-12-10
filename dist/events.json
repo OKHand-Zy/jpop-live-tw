@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T16:07:46+08:00",
+  "updatedAt": "2026-12-10T16:12:58+08:00",
   "events": [
     {
       "id": "kana-boon-taipei-2026-11-15",
@@ -450,6 +450,64 @@
       "venue": "The Wall Live House",
       "url": "https://fucooptw.kktix.cc/events/gk7dk3d",
       "platform": "kktix"
+    },
+    {
+      "id": "glay-taipei-2027-03-06",
+      "artist": "GLAY",
+      "title": "GLAY Taipei LIVE 2027 “EXOFIRE”",
+      "organizer": "華貴娛樂股份有限公司",
+      "startsAt": "2027-03-06T19:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-04T12:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "臺北流行音樂中心 表演廳",
+      "url": "https://tixcraft.com/activity/detail/27_glay",
+      "platform": "tixcraft",
+      "salesNote": "本場採實名制購票。"
+    },
+    {
+      "id": "larc-en-ciel-taipei-2027-03-06",
+      "artist": "L’Arc-en-Ciel",
+      "title": "L’Arc-en-Ciel 35th L’Anniversary TOUR -BEYOND- in TAIPEI",
+      "organizer": "Live Nation Taiwan",
+      "startsAt": "2027-03-06T19:30:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-11T11:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "台北小巨蛋",
+      "url": "https://tixcraft.com/activity/detail/27_35thanniv",
+      "platform": "tixcraft",
+      "salesKind": "一般售票",
+      "salesNote": "Live Nation Taiwan 會員預售為 2026/12/10 11:00–23:59。"
+    },
+    {
+      "id": "glay-taipei-2027-03-07",
+      "artist": "GLAY",
+      "title": "GLAY Taipei LIVE 2027 “EXOFIRE”",
+      "organizer": "華貴娛樂股份有限公司",
+      "startsAt": "2027-03-07T18:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-04T12:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "臺北流行音樂中心 表演廳",
+      "url": "https://tixcraft.com/activity/detail/27_glay",
+      "platform": "tixcraft",
+      "salesNote": "本場採實名制購票。"
+    },
+    {
+      "id": "larc-en-ciel-taipei-2027-03-07",
+      "artist": "L’Arc-en-Ciel",
+      "title": "L’Arc-en-Ciel 35th L’Anniversary TOUR -BEYOND- in TAIPEI",
+      "organizer": "Live Nation Taiwan",
+      "startsAt": "2027-03-07T19:30:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-11T11:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "台北小巨蛋",
+      "url": "https://tixcraft.com/activity/detail/27_35thanniv",
+      "platform": "tixcraft",
+      "salesKind": "一般售票",
+      "salesNote": "Live Nation Taiwan 會員預售為 2026/12/10 11:00–23:59。"
     },
     {
       "id": "mahiru-2027-03-27",

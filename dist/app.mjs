@@ -6,6 +6,7 @@ const platforms = {
   kham: "寬宏售票",
   era: "年代售票",
   ibon: "ibon 售票",
+  tixcraft: "tixCraft 拓元",
 };
 
 const weekday = new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", weekday: "short" });
