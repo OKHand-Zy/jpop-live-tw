@@ -5,6 +5,7 @@ const platforms = {
   ticketplus: "Ticket Plus 遠大",
   kham: "寬宏售票",
   era: "年代售票",
+  ibon: "ibon 售票",
 };
 
 const weekday = new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", weekday: "short" });

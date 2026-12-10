@@ -10,7 +10,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 ## 活動資料
 
-`dist/events.json` 收錄 KKTIX、Ticket Plus 遠大售票、寬宏售票及年代售票的台灣演出。每場演出各占一筆。`updatedAt` 記錄資料查核時間，`url` 連到各場的售票頁。這份資料是查核當日的快照。要更新場次或票務公告，請更新 JSON。
+`dist/events.json` 收錄 KKTIX、Ticket Plus 遠大售票、寬宏售票、年代售票及 ibon 售票的台灣演出。每場演出各占一筆。`updatedAt` 記錄資料查核時間，`url` 連到各場的售票頁。這份資料是查核當日的快照。要更新場次或票務公告，請更新 JSON。
 
 | 欄位 | 用途 |
 | --- | --- |
@@ -18,7 +18,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 | `artist`、`title`、`organizer`、`venue` | 藝人、活動標題、主辦單位及場地 |
 | `salesStartAt`、`salesEndAt` | 售票或抽選登記的起訖時間 |
 | `startsAt`、`endsAt` | 演出起訖時間。只公布日期時可加上 `startsOn` |
-| `url`、`platform` | 售票頁及平台識別碼。平台可用 `kktix`、`ticketplus`、`kham`、`era` |
+| `url`、`platform` | 售票頁及平台識別碼。平台可用 `kktix`、`ticketplus`、`kham`、`era`、`ibon` |
 | `salesKind`、`salesClosed`、`soldOut`、`salesNote`、`performanceNote` | 選填。記錄售票方式、已截止、完售，以及其他售票或演出資訊 |
 
 已查得的時間使用 ISO 8601 (標準日期時間格式) 與台灣時區，例如 `2026-12-20T12:00:00+08:00`。未公布的時間使用 `null`。

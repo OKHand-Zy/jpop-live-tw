@@ -8,6 +8,7 @@ const sourceDomains = {
   ticketplus: ["ticketplus.com.tw"],
   kham: ["kham.com.tw"],
   era: ["ticket.com.tw"],
+  ibon: ["ticket.ibon.com.tw"],
 };
 
 function isRecord(value) {
@@ -76,7 +77,7 @@ function validateEvent(event, seenIds, report) {
   }
 
   if (typeof event.platform !== "string" || !Object.hasOwn(sourceDomains, event.platform)) {
-    report("platform 必須是 kktix、ticketplus、kham 或 era。");
+    report(`platform 必須使用 ${Object.keys(sourceDomains).join("、")} 其中一個代碼。`);
   } else if (!isTicketUrl(event.url, sourceDomains[event.platform])) {
     report("url 必須是對應售票平台的 HTTPS 網址。");
   }

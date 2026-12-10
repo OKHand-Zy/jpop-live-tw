@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-10T14:47:51+08:00",
+  "updatedAt": "2026-12-10T16:07:46+08:00",
   "events": [
+    {
+      "id": "kana-boon-taipei-2026-11-15",
+      "artist": "KANA-BOON",
+      "title": "KANA-BOON「CRITICAL HIT PARADE in TAIPEI」",
+      "organizer": "浮現音樂、可以娛樂",
+      "startsAt": "2026-11-15T18:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-08-14T12:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "Legacy Taipei 音樂展演空間",
+      "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/39773",
+      "platform": "ibon"
+    },
     {
       "id": "hitorie-2026-11-29",
       "artist": "HITORIE ヒトリエ",
@@ -26,6 +39,19 @@
       "venue": "Legacy Taipei",
       "url": "https://ticketplus.com.tw/activity/1432a04903bc5a7e5301a524ef9153d1",
       "platform": "ticketplus"
+    },
+    {
+      "id": "jisoku-36km-taipei-2026-12-05",
+      "artist": "時速36公里",
+      "title": "時速36公里首度海外公演 “市民薄明” Tour 追加 台北站",
+      "organizer": "Superfurry music 超多毛",
+      "startsAt": "2026-12-05T19:30:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-07-24T12:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "PIPE Live Music",
+      "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/39776",
+      "platform": "ibon"
     },
     {
       "id": "mayn-2026-12-12",
@@ -80,6 +106,19 @@
       "platform": "ticketplus"
     },
     {
+      "id": "seishun-gunzouroku-marie-louise-taipei-2026-12-13",
+      "artist": "青春群像錄、Marie Louise",
+      "title": "青春群像錄初次台北巡演2026 with Marie Louise",
+      "organizer": "Superfurry music 超多毛、2st Records",
+      "startsAt": "2026-12-13T19:30:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-09-18T18:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "野地方 Wildlab",
+      "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/39962",
+      "platform": "ibon"
+    },
+    {
       "id": "sokabe-keiichi-2026-12-13",
       "artist": "曽我部恵一",
       "title": "Revolver 16th anniversary live｜曽我部恵一 + skip skip ben ben",
@@ -119,6 +158,21 @@
       "venue": "Billboard Live TAIPEI",
       "url": "https://billboardlivetaipeitw.kktix.cc/events/1b577ccd",
       "platform": "kktix"
+    },
+    {
+      "id": "runidre-taipei-2026-12-19",
+      "artist": "RUNIDRE",
+      "title": "RUNIDRE 1st OneMan Tour「Let’s Live Like RUNIDRE！ IN TAIPEI」",
+      "organizer": "All In Entertainment",
+      "startsAt": "2026-12-19T17:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-01T17:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "MOONDOG",
+      "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/40003",
+      "platform": "ibon",
+      "salesKind": "免費票登記",
+      "salesNote": "免費票採先到先得，額滿截止。每筆另收 NT$30 取票手續費。"
     },
     {
       "id": "atarayo-2026-12-19",
