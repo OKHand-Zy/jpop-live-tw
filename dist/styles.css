@@ -105,14 +105,14 @@ ul { padding: 0; list-style: none; }
 .month-group + .month-group { margin-top: 20px; }
 .month-heading { display: flex; align-items: center; gap: 10px; padding: 12px 19px; background: var(--surface); border-bottom: 1px solid var(--line); color: var(--ink); font-size: 1rem; line-height: 1.4; }
 .month-heading::before { content: ""; display: block; width: 3px; height: 14px; border-radius: 3px; background: var(--accent); }
-.event-columns, .event-row { display: grid; grid-template-columns: 98px minmax(0, 1.65fr) minmax(0, .9fr) minmax(0, 1.15fr) 102px; gap: 16px; padding-inline: 19px; }
+.event-columns, .event-row { display: grid; grid-template-columns: 105px minmax(0, 1.65fr) minmax(0, .9fr) minmax(0, 1.15fr) 102px; gap: 16px; padding-inline: 19px; }
 .event-columns { padding-block: 10px; color: var(--muted); background: #181815; font-size: .825rem; border-bottom: 1px solid var(--line); }
 .event-row { padding-block: 16px; background: var(--panel); }
 .event-row + .event-row { border-top: 1px solid var(--line); }
 .event-row:hover { background: #22221d; }
 .event-row > div { min-width: 0; display: grid; align-content: start; justify-items: start; gap: 5px; overflow-wrap: anywhere; }
-.event-day { font: 700 1.17rem/1.35 var(--mono); }
-.event-weekday { color: var(--muted); font: 600 .75rem/1.35 system-ui, sans-serif; white-space: nowrap; }
+.event-day { display: inline-flex; align-items: baseline; flex-wrap: wrap; column-gap: 4px; font: 700 1.17rem/1.35 var(--mono); }
+.event-weekday { color: var(--muted); font-family: system-ui, sans-serif; font-weight: 600; white-space: nowrap; }
 .event-year { color: var(--muted); font: .75rem/1 var(--mono); }
 .event-hour, .event-organizer, .event-platform, .sale-range, .sale-note { color: var(--muted); font-size: .86rem; line-height: 1.5; }
 .event-hour { font-family: var(--mono); }
@@ -144,7 +144,7 @@ ul { padding: 0; list-style: none; }
 
 @media (max-width: 930px) {
   .shell { width: calc(100% - 56px); }
-  .event-columns, .event-row { grid-template-columns: 90px minmax(0, 1.4fr) minmax(0, .9fr) minmax(0, 1.1fr) 85px; column-gap: 12px; padding-inline: 15px; }
+  .event-columns, .event-row { grid-template-columns: 105px minmax(0, 1.4fr) minmax(0, .9fr) minmax(0, 1.1fr) 85px; column-gap: 12px; padding-inline: 15px; }
 }
 
 @media (max-width: 650px) {
@@ -169,7 +169,7 @@ ul { padding: 0; list-style: none; }
   .event-columns { display: none; }
   .month-heading { padding-inline: 13px; }
   .event-row {
-    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-columns: 94px minmax(0, 1fr);
     grid-template-areas: "date name" ". place" ". sales" ". action";
     padding: 13px;
     gap: 10px 10px;
