@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T16:12:58+08:00",
+  "updatedAt": "2026-12-11T20:05:54+08:00",
   "events": [
     {
       "id": "kana-boon-taipei-2026-11-15",
@@ -67,6 +67,19 @@
       "platform": "ticketplus"
     },
     {
+      "id": "baku-furukawa-wang-taipei-2026-12-12",
+      "artist": "古川麦、王雁盟",
+      "title": "古川麦 × 王雁盟《聆聽貝殼裡的宇宙 Listening to the Universe in a Shell》（Special Guest 橋本翼）",
+      "organizer": "女巫店",
+      "startsAt": "2026-12-12T19:30:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-11-13T12:00:00+08:00",
+      "salesEndAt": "2026-12-11T23:59:00+08:00",
+      "venue": "女巫店",
+      "url": "https://ticketplus.com.tw/activity/00629fd861e0c70a6762db1c2a9b2858",
+      "platform": "ticketplus"
+    },
+    {
       "id": "mayn-2026-12-13-1500",
       "artist": "May’n",
       "title": "May’n All Requests Live Tour 2026「平假名 夯果醬」",
@@ -77,7 +90,8 @@
       "salesEndAt": null,
       "venue": "三創生活園區 CLAPPER STUDIO",
       "url": "https://ticketplus.com.tw/activity/3b2c627140861eaaca5e6cde9e86c8b8",
-      "platform": "ticketplus"
+      "platform": "ticketplus",
+      "soldOut": true
     },
     {
       "id": "shes-2026-12-13",
@@ -90,6 +104,19 @@
       "salesEndAt": "2026-12-13T12:00:00+08:00",
       "venue": "The Wall Live House",
       "url": "https://digitalidea.kktix.cc/events/17dcd7ed",
+      "platform": "kktix"
+    },
+    {
+      "id": "ringomusume-2026-12-13",
+      "artist": "蘋果女孩",
+      "title": "蘋果女孩 LIVE in Taiwan 2026",
+      "organizer": "Zi:zoo Taipei",
+      "venue": "偶遇 Encounter",
+      "salesStartAt": "2026-10-10T11:00:00+08:00",
+      "salesEndAt": "2026-12-13T00:00:00+08:00",
+      "startsAt": "2026-12-13T18:30:00+08:00",
+      "endsAt": null,
+      "url": "https://zizootaipei.kktix.cc/events/ringomusume261213",
       "platform": "kktix"
     },
     {
@@ -129,7 +156,8 @@
       "salesEndAt": "2026-12-13T00:00:00+08:00",
       "venue": "Revolver Taipei",
       "url": "https://romanticoffice.kktix.cc/events/revolver16birth",
-      "platform": "kktix"
+      "platform": "kktix",
+      "salesClosed": true
     },
     {
       "id": "go-go-vanillas-2026-12-14",
@@ -145,6 +173,60 @@
       "platform": "kktix",
       "salesKind": "釋票重售",
       "salesNote": "原訂 7 月 10 日，延期至 12 月 14 日。"
+    },
+    {
+      "id": "sokabe-yucheng-2026-12-14",
+      "artist": "曽我部恵一、謝明諺",
+      "title": "Romantic Theater invites “曽我部惠一” w/謝明諺",
+      "organizer": "浪漫的工作室",
+      "venue": "玉成戲院錄音室",
+      "salesStartAt": "2026-11-10T12:00:00+08:00",
+      "salesEndAt": "2026-12-14T00:00:00+08:00",
+      "startsAt": "2026-12-14T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://romanticoffice.kktix.cc/events/keiichisokabe2026",
+      "platform": "kktix",
+      "salesClosed": true
+    },
+    {
+      "id": "sokabe-yucheng-2026-12-15",
+      "artist": "曽我部恵一、尊龍",
+      "title": "Romantic Theater invites “曽我部惠一” w/尊龍",
+      "organizer": "浪漫的工作室",
+      "venue": "玉成戲院錄音室",
+      "salesStartAt": "2026-11-12T12:00:00+08:00",
+      "salesEndAt": "2026-12-15T00:00:00+08:00",
+      "startsAt": "2026-12-15T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://romanticoffice.kktix.cc/events/keiichisokabe2026plus",
+      "platform": "kktix",
+      "salesClosed": true
+    },
+    {
+      "id": "maya-ongaku-2026-12-17",
+      "artist": "maya ongaku",
+      "title": "maya ongaku ASIA TOUR 2026 in Taipei",
+      "organizer": "浪漫的工作室",
+      "venue": "The Wall Live House",
+      "salesStartAt": "2026-10-21T12:00:00+08:00",
+      "salesEndAt": "2026-12-17T00:00:00+08:00",
+      "startsAt": "2026-12-17T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://romanticoffice.kktix.cc/events/mayaongaku2026",
+      "platform": "kktix"
+    },
+    {
+      "id": "guiba-taichung-2026-12-18",
+      "artist": "Guiba",
+      "title": "Guiba 1st EP 「新しい！」Release Taiwan Tour 發行巡迴台中場",
+      "organizer": "Airhead Records. 空氣腦唱片",
+      "venue": "The Pillars 柱",
+      "salesStartAt": "2026-11-05T12:00:00+08:00",
+      "salesEndAt": "2026-12-17T23:59:00+08:00",
+      "startsAt": "2026-12-18T20:00:00+08:00",
+      "endsAt": "2026-12-18T21:30:00+08:00",
+      "url": "https://airheadrecords.kktix.cc/events/guiba2026taichung",
+      "platform": "kktix"
     },
     {
       "id": "subaru-shibutani-2026-12-19-1700",
@@ -190,6 +272,19 @@
       "soldOut": true
     },
     {
+      "id": "guiba-tainan-2026-12-19",
+      "artist": "Guiba",
+      "title": "Guiba 1st EP 「新しい！」Release Taiwan Tour 發行巡迴台南場",
+      "organizer": "Airhead Records. 空氣腦唱片",
+      "venue": "TCRC Livehouse",
+      "salesStartAt": "2026-11-05T12:00:00+08:00",
+      "salesEndAt": "2026-12-17T23:59:00+08:00",
+      "startsAt": "2026-12-19T19:30:00+08:00",
+      "endsAt": "2026-12-19T21:30:00+08:00",
+      "url": "https://airheadrecords.kktix.cc/events/guiba2026tainan",
+      "platform": "kktix"
+    },
+    {
       "id": "subaru-shibutani-2026-12-19-2000",
       "artist": "渋谷すばる",
       "title": "SUBARU SHIBUTANI 30th Anniversary Asia Tour 2026 in TAIPEI｜2nd set",
@@ -200,6 +295,19 @@
       "salesEndAt": "2026-12-19T20:30:00+08:00",
       "venue": "Billboard Live TAIPEI",
       "url": "https://billboardlivetaipeitw.kktix.cc/events/546ceaad",
+      "platform": "kktix"
+    },
+    {
+      "id": "yo-hitoto-2026-12-20-1300",
+      "artist": "一青窈",
+      "title": "〖午宴〗一青窈 Live Show 2026 in TAIPEI～序曲～",
+      "organizer": "Welcome Music",
+      "venue": "台北遠東香格里拉飯店 香格里拉宴會廳",
+      "salesStartAt": "2026-11-13T12:00:00+08:00",
+      "salesEndAt": "2026-12-20T12:00:00+08:00",
+      "startsAt": "2026-12-20T13:00:00+08:00",
+      "endsAt": null,
+      "url": "https://welcome-music.kktix.cc/events/g7hy8fr-a01",
       "platform": "kktix"
     },
     {
@@ -229,6 +337,19 @@
       "platform": "kktix"
     },
     {
+      "id": "yo-hitoto-2026-12-20-1900",
+      "artist": "一青窈",
+      "title": "〖晚宴〗一青窈 Live Show 2026 in TAIPEI～序曲～",
+      "organizer": "Welcome Music",
+      "venue": "台北遠東香格里拉飯店 香格里拉宴會廳",
+      "salesStartAt": "2026-11-13T12:00:00+08:00",
+      "salesEndAt": "2026-12-20T12:00:00+08:00",
+      "startsAt": "2026-12-20T19:00:00+08:00",
+      "endsAt": null,
+      "url": "https://welcome-music.kktix.cc/events/g7hy8fr-b02",
+      "platform": "kktix"
+    },
+    {
       "id": "subaru-shibutani-2026-12-20-2000",
       "artist": "渋谷すばる",
       "title": "SUBARU SHIBUTANI 30th Anniversary Asia Tour 2026 in TAIPEI｜2nd set",
@@ -242,19 +363,46 @@
       "platform": "kktix"
     },
     {
+      "id": "guiba-taipei-2026-12-21",
+      "artist": "Guiba",
+      "title": "Guiba 1st EP 「新しい！」Release Taiwan Tour 發行巡迴台北場",
+      "organizer": "Airhead Records. 空氣腦唱片",
+      "venue": "The Wall Live House",
+      "salesStartAt": "2026-11-05T12:00:00+08:00",
+      "salesEndAt": "2026-12-17T23:59:00+08:00",
+      "startsAt": "2026-12-21T20:00:00+08:00",
+      "endsAt": "2026-12-21T22:00:00+08:00",
+      "url": "https://airheadrecords.kktix.cc/events/guiba2026taipei",
+      "platform": "kktix"
+    },
+    {
+      "id": "khaki-sosad-2026-12-23",
+      "artist": "Khaki、傷心欲絕",
+      "title": "Khaki x 傷心欲絕 台日巡演 台北站",
+      "organizer": "浪漫的工作室",
+      "venue": "SUB LIVE",
+      "salesStartAt": "2026-10-20T12:00:00+08:00",
+      "salesEndAt": "2026-10-20T18:00:00+08:00",
+      "startsAt": "2026-12-23T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://romanticoffice.kktix.cc/events/khakisosad",
+      "platform": "kktix",
+      "salesClosed": true
+    },
+    {
       "id": "mr-children-2026-12-26",
       "artist": "Mr.Children",
       "title": "Mr.Children Tour 2026 “Saturday in the park” 台北公演",
       "organizer": "雅慕斯娛樂、寬宏藝術",
       "startsAt": "2026-12-26T17:00:00+08:00",
       "endsAt": null,
-      "salesStartAt": "2026-11-14T12:00:00+08:00",
+      "salesStartAt": "2026-11-24T19:00:00+08:00",
       "salesEndAt": null,
       "venue": "台北小巨蛋",
       "url": "https://ticketplus.com.tw/activity/89a002cbf38b2110c7bbf94e788af178",
       "platform": "ticketplus",
-      "salesClosed": true,
-      "salesNote": "官方巡演網站公告一般售票已截止。"
+      "salesNote": "追加開放部分座席及視線遮蔽席。",
+      "salesKind": "追加售票"
     },
     {
       "id": "kenshi-yonezu-2026-12-26",
@@ -269,7 +417,21 @@
       "url": "https://ticketplus.com.tw/activity/73ed24f36dd62ca2b67a8b266c23df7f",
       "platform": "ticketplus",
       "salesKind": "追加售票",
-      "salesNote": "追加開放視線不良席及少量一般席。"
+      "salesNote": "遠大售票標示完售。後續釋票以售票頁公告為準。",
+      "soldOut": true
+    },
+    {
+      "id": "xinu-2026-12-26",
+      "artist": "XinU",
+      "title": "XinU LIVE IN TAIPEI 2026",
+      "organizer": "宝島制作委員会、Zi:zoo Taipei",
+      "venue": "The Wall Live House",
+      "salesStartAt": "2026-06-25T12:00:00+08:00",
+      "salesEndAt": "2026-12-25T23:59:00+08:00",
+      "startsAt": "2026-12-26T18:30:00+08:00",
+      "endsAt": null,
+      "url": "https://baodaorecords.kktix.cc/events/omiev",
+      "platform": "kktix"
     },
     {
       "id": "mr-children-2026-12-27",
@@ -278,13 +440,13 @@
       "organizer": "雅慕斯娛樂、寬宏藝術",
       "startsAt": "2026-12-27T16:00:00+08:00",
       "endsAt": null,
-      "salesStartAt": "2026-11-14T12:00:00+08:00",
+      "salesStartAt": "2026-11-24T19:00:00+08:00",
       "salesEndAt": null,
       "venue": "台北小巨蛋",
       "url": "https://ticketplus.com.tw/activity/89a002cbf38b2110c7bbf94e788af178",
       "platform": "ticketplus",
-      "salesClosed": true,
-      "salesNote": "官方巡演網站公告一般售票已截止。"
+      "salesNote": "追加開放部分座席及視線遮蔽席。",
+      "salesKind": "追加售票"
     },
     {
       "id": "kenshi-yonezu-2026-12-27",
@@ -299,7 +461,8 @@
       "url": "https://ticketplus.com.tw/activity/73ed24f36dd62ca2b67a8b266c23df7f",
       "platform": "ticketplus",
       "salesKind": "追加售票",
-      "salesNote": "追加開放視線不良席及少量一般席。"
+      "salesNote": "遠大售票標示完售。後續釋票以售票頁公告為準。",
+      "soldOut": true
     },
     {
       "id": "iris-mondo-2026-12-30",
@@ -312,6 +475,19 @@
       "salesEndAt": "2026-12-29T23:59:00+08:00",
       "venue": "PIPE Live Music",
       "url": "https://ballinglikejay.kktix.cc/events/ed75e5c5",
+      "platform": "kktix"
+    },
+    {
+      "id": "nekoeki-2027-01-06",
+      "artist": "猫は液体",
+      "title": "猫は液体 1st Album ‘’nekowaekitai’’ Release Live Tour （one-man）",
+      "organizer": "浪漫的工作室",
+      "venue": "Revolver",
+      "salesStartAt": "2026-10-12T16:00:00+08:00",
+      "salesEndAt": "2027-01-06T00:00:00+08:00",
+      "startsAt": "2027-01-06T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://romanticoffice.kktix.cc/events/nekoeki",
       "platform": "kktix"
     },
     {
@@ -344,6 +520,19 @@
       "soldOut": true
     },
     {
+      "id": "himegoto-2027-01-09",
+      "artist": "秘めごと Himegoto",
+      "title": "Himegoto Live in Taipei 2027",
+      "organizer": "宝島制作委員会",
+      "venue": "MOONDOG",
+      "salesStartAt": "2026-09-20T12:00:00+08:00",
+      "salesEndAt": "2027-01-08T23:59:00+08:00",
+      "startsAt": "2027-01-09T19:00:00+08:00",
+      "endsAt": null,
+      "url": "https://baodaorecords.kktix.cc/events/hr6ty8h",
+      "platform": "kktix"
+    },
+    {
       "id": "idolish7-taipei-2027-01-09-1930",
       "artist": "IDOLiSH7",
       "title": "IDOLiSH7 VISIBLIVE TOUR \"4WARD JOURNEY\" in TAIPEI",
@@ -373,6 +562,85 @@
       "soldOut": true
     },
     {
+      "id": "tadekui-dsps-2027-01-14",
+      "artist": "タデクイ、DSPS",
+      "title": "タデクイ & DSPS 聯合演出 in Taipei",
+      "organizer": "浪漫的工作室",
+      "venue": "The Wall Live House",
+      "salesStartAt": "2026-11-24T21:00:00+08:00",
+      "salesEndAt": "2027-01-14T00:00:00+08:00",
+      "startsAt": "2027-01-14T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://romanticoffice.kktix.cc/events/tadekui",
+      "platform": "kktix"
+    },
+    {
+      "id": "mono-no-aware-taipei-2027-01-15",
+      "artist": "MONO NO AWARE",
+      "title": "MONO NO AWARE PASSION TOUR 2027 in Taipei",
+      "organizer": "浪漫的工作室",
+      "venue": "The Wall Live House",
+      "salesStartAt": "2026-08-26T12:00:00+08:00",
+      "salesEndAt": "2027-01-15T00:00:00+08:00",
+      "startsAt": "2027-01-15T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://romanticoffice.kktix.cc/events/mononoaware2027",
+      "platform": "kktix"
+    },
+    {
+      "id": "homecomings-2027-01-16",
+      "artist": "Homecomings",
+      "title": "Homecomings “MAGiK SHOW iN TAiPEi”",
+      "organizer": "Welcome Music",
+      "venue": "HANA SPACE 花漾展演空間",
+      "salesStartAt": "2026-11-21T12:00:00+08:00",
+      "salesEndAt": "2027-01-16T00:00:00+08:00",
+      "startsAt": "2027-01-16T19:00:00+08:00",
+      "endsAt": null,
+      "url": "https://welcome-music.kktix.cc/events/7a152f7d",
+      "platform": "kktix"
+    },
+    {
+      "id": "mono-no-aware-kaohsiung-2027-01-16",
+      "artist": "MONO NO AWARE",
+      "title": "MONO NO AWARE PASSION TOUR 2027 in Kaohsiung",
+      "organizer": "浪漫的工作室",
+      "venue": "百樂門酒館 Paramount Bar",
+      "salesStartAt": "2026-09-14T12:00:00+08:00",
+      "salesEndAt": "2027-01-16T00:00:00+08:00",
+      "startsAt": "2027-01-16T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://romanticoffice.kktix.cc/events/mononoawarektown",
+      "platform": "kktix",
+      "salesNote": "KKTIX 預售一般票已結束，購票選項以官方頁面為準。"
+    },
+    {
+      "id": "dygl-2027-01-20",
+      "artist": "DYGL、DOGO",
+      "title": "DYGL All Tomorrows TOUR in Taipei w/DOGO",
+      "organizer": "浪漫的工作室",
+      "venue": "The Wall Live House",
+      "salesStartAt": "2026-11-26T12:00:00+08:00",
+      "salesEndAt": "2027-01-20T20:00:00+08:00",
+      "startsAt": "2027-01-20T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://romanticoffice.kktix.cc/events/dygl2027",
+      "platform": "kktix"
+    },
+    {
+      "id": "science-gate-2027-01-22",
+      "artist": "伊藤香奈子、彩音、亜咲花",
+      "title": "科學之門 - ITO KANAKO / AYANE / ASAKA Special Live in Taipei",
+      "organizer": "Urbanroot Music 城市之根音樂",
+      "venue": "MOONDOG Taipei",
+      "salesStartAt": "2026-10-31T11:00:00+08:00",
+      "salesEndAt": "2027-01-22T18:00:00+08:00",
+      "startsAt": "2027-01-22T19:30:00+08:00",
+      "endsAt": null,
+      "url": "https://urbanrootmusic.kktix.cc/events/1aa136b5",
+      "platform": "kktix"
+    },
+    {
       "id": "miyuna-2027-01-23",
       "artist": "迷悠奈 MIYUNA",
       "title": "迷悠奈MIYUNA First Live in Taipei 2027 ～ Memory Frame ～",
@@ -386,6 +654,45 @@
       "platform": "kktix"
     },
     {
+      "id": "one-or-eight-2027-01-24",
+      "artist": "ONE OR EIGHT",
+      "title": "ONE OR EIGHT 2026-2027巡迴演唱會 -V8- 台北站",
+      "organizer": "台灣光尚娛樂有限公司",
+      "venue": "Clapper Studio",
+      "salesStartAt": "2026-11-22T12:00:00+08:00",
+      "salesEndAt": "2027-01-24T16:00:00+08:00",
+      "startsAt": "2027-01-24T17:00:00+08:00",
+      "endsAt": null,
+      "url": "https://sunnysideup.kktix.cc/events/91c413c9",
+      "platform": "kktix"
+    },
+    {
+      "id": "trident-2027-01-24",
+      "artist": "TRiDENT",
+      "title": "TRiDENT Yeeet! Tour 2027 in Taipei",
+      "organizer": "宝島制作委員会",
+      "venue": "MOONDOG",
+      "salesStartAt": "2026-12-11T12:00:00+08:00",
+      "salesEndAt": "2027-01-23T23:59:00+08:00",
+      "startsAt": "2027-01-24T18:00:00+08:00",
+      "endsAt": null,
+      "url": "https://baodaorecords.kktix.cc/events/u58dse",
+      "platform": "kktix"
+    },
+    {
+      "id": "emi-noda-taipei-2027-01-30",
+      "artist": "野田愛実 EMI NODA",
+      "title": "EMI NODA Live Tour \"film\" in Taipei",
+      "organizer": "合同会社デフムーン、符力社",
+      "startsAt": "2027-01-30T18:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-07-12T12:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "The Wall Live House",
+      "url": "https://ticketplus.com.tw/activity/4532326416b0ccf5f7e1fbb8769337e7",
+      "platform": "ticketplus"
+    },
+    {
       "id": "hanako-oku-2027-01-31",
       "artist": "奧華子",
       "title": "奧華子 Piano & Vocal LIVE in TAIPEI",
@@ -396,6 +703,19 @@
       "salesEndAt": "2027-01-31T12:00:00+08:00",
       "venue": "Hana Space 花漾展演空間",
       "url": "https://welcome-music.kktix.cc/events/2d693f86",
+      "platform": "kktix"
+    },
+    {
+      "id": "kanekoayano-2027-01-31",
+      "artist": "kanekoayano",
+      "title": "kanekoayano Asia Tour 2027 - TAIPEI",
+      "organizer": "Young Team Productions",
+      "venue": "SUB LIVE",
+      "salesStartAt": "2026-12-06T12:00:00+08:00",
+      "salesEndAt": "2027-01-31T00:00:00+08:00",
+      "startsAt": "2027-01-31T19:00:00+08:00",
+      "endsAt": null,
+      "url": "https://youngteam.kktix.cc/events/kanekoayano2026",
       "platform": "kktix"
     },
     {
@@ -495,6 +815,19 @@
       "salesNote": "本場採實名制購票。"
     },
     {
+      "id": "koresawa-2027-03-07",
+      "artist": "KORESAWA",
+      "title": "『I AM KORESAWA vol.1』 in Taipei",
+      "organizer": "宝島制作委員会",
+      "venue": "MOONDOG",
+      "salesStartAt": "2026-09-27T12:00:00+08:00",
+      "salesEndAt": "2027-03-06T23:59:00+08:00",
+      "startsAt": "2027-03-07T19:00:00+08:00",
+      "endsAt": null,
+      "url": "https://baodaorecords.kktix.cc/events/ger7y8",
+      "platform": "kktix"
+    },
+    {
       "id": "larc-en-ciel-taipei-2027-03-07",
       "artist": "L’Arc-en-Ciel",
       "title": "L’Arc-en-Ciel 35th L’Anniversary TOUR -BEYOND- in TAIPEI",
@@ -508,6 +841,59 @@
       "platform": "tixcraft",
       "salesKind": "一般售票",
       "salesNote": "Live Nation Taiwan 會員預售為 2026/12/10 11:00–23:59。"
+    },
+    {
+      "id": "ogre-you-asshole-2027-03-12",
+      "artist": "OGRE YOU ASSHOLE",
+      "title": "OGRE YOU ASSHOLE live in Taipei 2027",
+      "organizer": "浪漫的工作室",
+      "venue": "The Wall Live House",
+      "salesStartAt": "2026-11-20T12:00:00+08:00",
+      "salesEndAt": "2027-03-12T00:00:00+08:00",
+      "startsAt": "2027-03-12T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://romanticoffice.kktix.cc/events/oya2027",
+      "platform": "kktix"
+    },
+    {
+      "id": "shirose-2027-03-13",
+      "artist": "SHIROSE",
+      "title": "SHIROSE Live in Taipei 2027",
+      "organizer": "宝島制作委員会",
+      "venue": "MOONDOG",
+      "salesStartAt": "2026-11-20T12:00:00+08:00",
+      "salesEndAt": "2027-03-13T13:30:00+08:00",
+      "startsAt": "2027-03-13T13:30:00+08:00",
+      "endsAt": null,
+      "url": "https://baodaorecords.kktix.cc/events/4d8a7ccb",
+      "platform": "kktix"
+    },
+    {
+      "id": "white-jam-2027-03-13",
+      "artist": "WHITE JAM",
+      "title": "WHITE JAM Live in Taipei",
+      "organizer": "宝島制作委員会",
+      "venue": "MOONDOG",
+      "salesStartAt": "2026-11-20T12:00:00+08:00",
+      "salesEndAt": "2027-03-13T20:00:00+08:00",
+      "startsAt": "2027-03-13T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://baodaorecords.kktix.cc/events/943a3c67",
+      "platform": "kktix"
+    },
+    {
+      "id": "minami-taipei-2027-03-20",
+      "artist": "美波 Minami",
+      "title": "Minami \"Timesick Traveler 2027\" Asia Tour in Taipei",
+      "organizer": "好玩專賣店、大國文化、好玩國際文化",
+      "startsAt": "2027-03-20T18:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-12T11:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "台北流行音樂中心 表演廳",
+      "url": "https://ticketplus.com.tw/activity/3b0754abc872212b1cadfd4d8cd4f8bd",
+      "platform": "ticketplus",
+      "salesNote": "本場採實名制售票。"
     },
     {
       "id": "mahiru-2027-03-27",
