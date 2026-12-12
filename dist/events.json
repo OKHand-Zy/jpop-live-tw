@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T20:05:54+08:00",
+  "updatedAt": "2026-12-12T17:38:06+08:00",
   "events": [
     {
       "id": "kana-boon-taipei-2026-11-15",
@@ -390,6 +390,32 @@
       "salesClosed": true
     },
     {
+      "id": "suwa-nanaka-taipei-2026-12-25-1300",
+      "artist": "諏訪ななか",
+      "title": "諏訪ななか Fan Meeting & Mini Live in Taipei",
+      "organizer": "Urbanroot Music 城市之根音樂",
+      "startsAt": "2026-12-25T13:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-11-06T11:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "MOONDOG Taipei",
+      "url": "https://ticketplus.com.tw/activity/90e38a4ec114145802d43a5acaff7e8a",
+      "platform": "ticketplus"
+    },
+    {
+      "id": "suwa-nanaka-taipei-2026-12-25-1800",
+      "artist": "諏訪ななか",
+      "title": "諏訪ななか Fan Meeting & Mini Live in Taipei",
+      "organizer": "Urbanroot Music 城市之根音樂",
+      "startsAt": "2026-12-25T18:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-11-06T11:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "MOONDOG Taipei",
+      "url": "https://ticketplus.com.tw/activity/90e38a4ec114145802d43a5acaff7e8a",
+      "platform": "ticketplus"
+    },
+    {
       "id": "mr-children-2026-12-26",
       "artist": "Mr.Children",
       "title": "Mr.Children Tour 2026 “Saturday in the park” 台北公演",
@@ -562,6 +588,20 @@
       "soldOut": true
     },
     {
+      "id": "beams-sound-haus-taipei-2027-01-10",
+      "artist": "STUTS、9m88",
+      "title": "BEAMS 50TH ANNIVERSARY PRESENTS BEAMS SOUND HAUS",
+      "organizer": "BEAMS Taiwan",
+      "startsAt": "2027-01-10T19:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-01T12:00:00+08:00",
+      "salesEndAt": "2027-01-10T00:00:00+08:00",
+      "venue": "Legacy Taipei 傳 音樂展演空間",
+      "url": "https://romanticoffice.kktix.cc/events/soundhausbybeams",
+      "platform": "kktix",
+      "salesNote": "預售至 1 月 10 日 00:00；如預售售罄，不開放現場票。"
+    },
+    {
       "id": "tadekui-dsps-2027-01-14",
       "artist": "タデクイ、DSPS",
       "title": "タデクイ & DSPS 聯合演出 in Taipei",
@@ -613,6 +653,19 @@
       "url": "https://romanticoffice.kktix.cc/events/mononoawarektown",
       "platform": "kktix",
       "salesNote": "KKTIX 預售一般票已結束，購票選項以官方頁面為準。"
+    },
+    {
+      "id": "riria-taipei-2027-01-17",
+      "artist": "りりあ。 Riria.",
+      "title": "Riria. Live in Taipei 2027",
+      "organizer": "OFF TIME",
+      "startsAt": "2027-01-17T19:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-10-06T12:00:00+08:00",
+      "salesEndAt": "2027-01-17T18:00:00+08:00",
+      "venue": "Zepp New Taipei",
+      "url": "https://offtimemusic.kktix.cc/events/riria2027",
+      "platform": "kktix"
     },
     {
       "id": "dygl-2027-01-20",
@@ -770,6 +823,20 @@
       "venue": "The Wall Live House",
       "url": "https://fucooptw.kktix.cc/events/gk7dk3d",
       "platform": "kktix"
+    },
+    {
+      "id": "moi-dix-mois-kaya-taipei-2027-02-28",
+      "artist": "Moi dix Mois、Kaya",
+      "title": "Moi dix Mois Live in Taipei 2027 with Kaya 〜Revanche〜",
+      "organizer": "樂窟音樂",
+      "startsAt": "2027-02-28T18:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-11-29T12:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "這牆音樂展演空間",
+      "url": "https://ticketplus.com.tw/activity/917590f52e04248d395735a3df475c96",
+      "platform": "ticketplus",
+      "performanceNote": "原訂 2026/10/24、10/25 演出因颱風延期至 2027/02/28。"
     },
     {
       "id": "glay-taipei-2027-03-06",
