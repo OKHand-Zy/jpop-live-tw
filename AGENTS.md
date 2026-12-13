@@ -12,7 +12,8 @@
 | --- | --- |
 | [README.md](README.md) | 專案說明、本機預覽與部署方式 |
 | [dist/events.json](dist/events.json) | 正式活動資料 |
-| [dist/events.mjs](dist/events.mjs) | 售票狀態、演出結束時間與排序規則 |
+| [dist/events.mjs](dist/events.mjs) | 售票狀態、演出結束時間、追蹤期限與排序規則 |
+| [scripts/archive-events.mjs](scripts/archive-events.mjs) | 完整備份、驗證、篩除過期場次與套用候選檔 |
 | [scripts/validate-events.mjs](scripts/validate-events.mjs) | 活動資料驗證 |
 | [.github/workflows/pages.yml](.github/workflows/pages.yml) | GitHub Actions (自動化工作流程) 驗證及發布設定 |
 | `Logs/` | 本機查核紀錄，排除於版本追蹤之外 |
@@ -75,7 +76,7 @@
 
 ## 活動資料格式
 
-沿用 `dist/events.json` 的 JSON (結構化資料格式)。最外層的 `updatedAt` 記錄最近一次有實質異動的查核時間，`events` 保存所有場次。
+沿用 `dist/events.json` 的 JSON (結構化資料格式)。最外層的 `updatedAt` 記錄最近一次有實質異動的查核時間，`events` 保存仍在追蹤期限內的場次。歷史版本保存在執行主機的 `Logs/archives/`。
 
 | 欄位 | 內容與限制 |
 | --- | --- |
@@ -102,13 +103,21 @@
 8. 尚未公布的時間使用 `null`。
 9. 只有演出日期時，依現有格式使用 `startsOn`。
 10. 未公布結束時間時，不自行推算。
-11. 演出結束超過 30 天後，停止追蹤該場，並從所有網頁清單與搜尋結果移除。在 `dist/events.json` 保留歷史紀錄。網頁與每日查核共用 `dist/events.mjs` 的 `isTrackingExpired` 判斷期限。
+11. 演出結束超過 30 天後，停止追蹤該場，從待查清單移除。每日任務須先完成下方的備份與驗證，才能從正式檔移除該場。
 12. 保留原有排版、欄位順序及資料風格。
 13. 不自行新增未經確認的資料欄位。
 14. 不因頁面暫時缺少資訊而清空既有正確資料。
 15. 不因時間經過而重複更新前端已能自行計算的狀態。
 
 日期時間格式範例為 `2027-03-06T19:00:00+08:00`。
+
+### 追蹤期限與完整備份
+
+- 網頁和每日任務共用 [dist/events.mjs](dist/events.mjs) 的 `isTrackingExpired(event, nowMs)`。逐場從 `endsAt` 起算。若無結束時間，從 `startsAt` 或 `startsOn` 所在台灣日期的隔天零時起算。剛滿 30 天或日期未知時保留該場。
+- 保留網頁的獨立過濾機制。即使每日任務尚未發布，所有清單、搜尋結果和場次統計也要排除過期場次。
+- 每輪同步後，依 [TASKS.md](TASKS.md) 執行 `node scripts/archive-events.mjs`。完整備份當下的 `dist/events.json` 至 `Logs/archives/`，包含原有 `updatedAt`、全部場次與所有欄位。保留每一版備份，禁止覆寫或提交。
+- 讀回備份，逐位元組比對正式檔，並以 `scripts/validate-events.mjs` 驗證。全部通過後，才可在候選檔移除過期場次。僅在獲授權發布時，使用同一輪的 `--apply` 寫回正式檔。
+- 若備份或驗證失敗、正式檔已變動，或移除清單與本輪到期場次不一致，保留正式檔，停止發布並回報。售票平台是否下架不影響到期判斷。
 
 ### 售票狀態判斷原則
 
@@ -153,7 +162,7 @@
 
 ## 資料驗證
 
-比對 `events` 的實質內容，忽略空白、換行、欄位順序、無意義的場次排序差異及 `updatedAt` 本身。只有新增或修改場次、票務資訊時，才更新 `updatedAt`。無異動時保留正式檔。
+比對本輪完整備份與候選檔的 `events`，忽略空白、換行、欄位順序、無意義的場次排序差異及 `updatedAt` 本身。新增或修改場次、更新票務資訊、移除過期場次都算實質異動。即使只有移除過期場次，也要更新 `updatedAt` 並依授權發布。無異動時保留正式檔。
 
 檢查候選檔時，將實際路徑作為 `node scripts/validate-events.mjs` 的第一個參數。驗證正式檔時，在專案根目錄執行以下指令。
 
@@ -168,6 +177,7 @@ node scripts/validate-events.mjs
 - 沒有重複 `id`。
 - 沒有重複演出場次。
 - 沒有異常大量刪除。
+- 移除的 `id` 與本輪 `expiredIds` 完全一致，沒有誤刪未到期場次或重新收錄過期場次。
 - 沒有因抓取失敗而清空既有欄位。
 - 沒有將入場時間誤認為開演時間。
 - 沒有將上架時間誤認為開賣時間。
