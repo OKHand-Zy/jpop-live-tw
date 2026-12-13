@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   closeSync, copyFileSync, existsSync, fstatSync, mkdirSync, mkdtempSync, openSync,
-  readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync, writeSync,
+  readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, writeFileSync, writeSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -31,7 +31,7 @@ function intercept(mode) {
   const { execFileSync, spawnSync } = process.getBuiltinModule("node:child_process");
   const { syncBuiltinESMExports } = process.getBuiltinModule("node:module");
   const fs = process.getBuiltinModule("node:fs");
-  const { renameSync, linkSync, rmSync } = fs;
+  const { renameSync, linkSync, rmSync, writeFileSync } = fs;
   let oldFile;
   function externalEdit(label) {
     execFileSync(process.execPath, ["-e", `
@@ -42,6 +42,9 @@ function intercept(mode) {
     `, label]);
   }
   fs.renameSync = (from, to) => {
+    if (mode === "manifest-commit" && to.endsWith("/recovery-manifest.sha256")) {
+      throw new Error("simulated digest commit failure");
+    }
     if (!from.endsWith("/dist/events.json")) return renameSync(from, to);
     if (mode === "contender") {
       const clock = "data:text/javascript," + encodeURIComponent("Date.now = () => " + Date.now());
@@ -58,6 +61,12 @@ function intercept(mode) {
     renameSync(from, to);
     if (mode === "interrupt") process.exit(77);
     if (mode === "after" || mode === "both") externalEdit("after");
+  };
+  fs.writeFileSync = (path, ...args) => {
+    if (mode === "manifest-stage" && path.endsWith("/events.lock/manifest.sha256")) {
+      throw new Error("simulated digest staging failure");
+    }
+    return writeFileSync(path, ...args);
   };
   fs.rmSync = (path, options) => {
     if (mode === "after-check" && path.endsWith("/previous.json")) {
@@ -267,6 +276,141 @@ test("a check for the newest run also catches edits to older recovery files", t 
   assert.ok(conflict.stderr.includes(first.runId));
   assert.deepEqual(readFileSync(latest.recoveryPath), readFileSync(first.candidatePath));
   assert.deepEqual(readFileSync(p.source), readFileSync(second.candidatePath));
+});
+
+test("moving an earlier recovery file blocks global and newest checks and the next apply", t => {
+  const p = project(t);
+  const first = p.prepare();
+  p.change(first, "first");
+  const old = p.apply(first);
+  const second = p.prepare(readFileSync(p.source));
+  p.change(second, "second");
+  const latest = p.apply(second);
+  const live = readFileSync(p.source);
+  const next = p.prepare(live);
+  p.change(next, "third");
+  const moved = p.path("moved.json");
+  renameSync(old.recoveryPath, moved);
+  for (const args of [[], [second.runId], [first.runId]]) {
+    const check = p.cli(["--check-recovery", ...args]);
+    assert.equal(check.status, 1, check.stdout);
+    assert.ok(check.stderr.includes(first.runId), check.stderr);
+  }
+  p.reject(next.runId, new RegExp(first.runId));
+  assert.deepEqual(readFileSync(p.source), live);
+  assert.deepEqual(readFileSync(moved), p.original);
+  assert.deepEqual(readFileSync(first.archivePath), p.original);
+  assert.deepEqual(readFileSync(latest.recoveryPath), readFileSync(second.archivePath));
+  assert.equal(existsSync(p.lock), false);
+  renameSync(moved, old.recoveryPath);
+  assert.deepEqual(JSON.parse(p.cli(["--check-recovery"]).stdout), { checked: 2, verified: true });
+  assert.equal(p.apply(next).applied, true);
+});
+
+test("only an applied change enters the manifest, not a preview, failure or no-op", t => {
+  const p = project(t);
+  const manifest = p.path("Logs/recovery-manifest.json");
+  const abandoned = p.prepare();
+  p.change(abandoned);
+  const failed = p.prepare();
+  p.change(failed);
+  p.reject(failed.runId, /simulated link failure/, "io");
+  assert.equal(p.apply(p.prepare()).applied, false);
+  assert.equal(existsSync(manifest), false);
+  assert.deepEqual(JSON.parse(p.cli(["--check-recovery"]).stdout), { checked: 0, verified: true });
+  const good = p.prepare();
+  p.change(good);
+  const result = p.apply(good);
+  const history = readFileSync(manifest);
+  assert.deepEqual(JSON.parse(history).entries, [{
+    runId: good.runId, sha256: good.sha256, inode: statSync(result.recoveryPath, { bigint: true }).ino.toString(),
+  }]);
+  assert.equal(p.apply(p.prepare(readFileSync(p.source))).applied, false);
+  assert.deepEqual(readFileSync(manifest), history);
+  assert.deepEqual(JSON.parse(p.cli(["--check-recovery"]).stdout), { checked: 1, verified: true });
+});
+
+test("losing the entire recovery directory and backup cannot reset the history", t => {
+  const p = project(t);
+  const run = p.prepare();
+  p.change(run);
+  p.apply(run);
+  renameSync(p.path("Logs/recovery"), p.path("moved-directory"));
+  rmSync(run.archivePath);
+  const check = p.cli(["--check-recovery"]);
+  assert.equal(check.status, 1);
+  assert.ok(check.stderr.includes(run.runId));
+});
+
+test("an identical copy cannot replace the retained file or hide two matching edits", t => {
+  const p = project(t);
+  const run = p.prepare();
+  p.change(run);
+  const { recoveryPath } = p.apply(run);
+  const moved = p.path("original.json");
+  renameSync(recoveryPath, moved);
+  copyFileSync(moved, recoveryPath);
+  assert.equal(p.cli(["--check-recovery"]).status, 1);
+  renameSync(moved, recoveryPath);
+  for (const file of [recoveryPath, run.archivePath]) writeFileSync(file, "same unexpected content");
+  const check = p.cli(["--check-recovery", run.runId]);
+  assert.equal(check.status, 1);
+  assert.ok(check.stderr.includes(run.runId));
+});
+
+test("missing, corrupted or uninitialized history cannot silently accept retained files", t => {
+  const p = project(t);
+  const run = p.prepare();
+  p.change(run);
+  p.apply(run);
+  const manifest = p.path("Logs/recovery-manifest.json");
+  const digest = p.path("Logs/recovery-manifest.sha256");
+  const saved = readFileSync(manifest);
+  const live = readFileSync(p.source);
+  const next = p.prepare(live);
+  p.change(next, "next");
+  for (const damage of [
+    () => write(manifest, { version: 1, entries: [] }),
+    () => rmSync(manifest),
+    () => { writeFileSync(manifest, saved); rmSync(digest); },
+    () => rmSync(manifest),
+  ]) {
+    damage();
+    assert.equal(p.cli(["--check-recovery"]).status, 1);
+    assert.equal(p.cli(["--check-recovery", run.runId]).status, 1);
+    p.reject(next.runId, /清冊/);
+    assert.deepEqual(readFileSync(p.source), live);
+    assert.equal(existsSync(p.lock), false);
+  }
+});
+
+test("manifest staging failure leaves the source and previous history intact", t => {
+  const p = project(t);
+  const first = p.prepare();
+  p.change(first);
+  p.apply(first);
+  const live = readFileSync(p.source);
+  const history = readFileSync(p.path("Logs/recovery-manifest.json"));
+  const next = p.prepare(live);
+  p.change(next, "next");
+  p.reject(next.runId, /simulated digest staging failure/, "manifest-stage");
+  assert.deepEqual(readFileSync(p.source), live);
+  assert.deepEqual(readFileSync(p.path("Logs/recovery-manifest.json")), history);
+  assert.equal(existsSync(p.lock), false);
+  assert.equal(p.cli(["--check-recovery", first.runId]).status, 0);
+});
+
+test("an interrupted manifest commit keeps the lock, pending digest and both data versions", t => {
+  const p = project(t);
+  const run = p.prepare();
+  p.change(run);
+  p.reject(run.runId, /simulated digest commit failure/, "manifest-commit");
+  assert.ok(existsSync(join(p.lock, "manifest.sha256")));
+  assert.deepEqual(readFileSync(run.archivePath), p.original);
+  assert.deepEqual(readFileSync(p.path("Logs/recovery/" + run.runId + ".json")), p.original);
+  assert.deepEqual(readFileSync(p.source), readFileSync(run.candidatePath));
+  p.reject(run.runId, /寫入鎖/);
+  assert.match(p.cli(["--check-recovery"]).stderr, /寫入鎖/);
 });
 
 test("missing recovery and archive files prevent verification of the applied run", t => {

@@ -13,10 +13,14 @@ const sourcePath = join(root, "dist/events.json");
 const validator = join(root, "scripts/validate-events.mjs");
 const logs = join(root, "Logs");
 const recovery = join(logs, "recovery");
+const manifestPath = join(logs, "recovery-manifest.json");
+const digestPath = join(logs, "recovery-manifest.sha256");
 const lock = join(logs, "events.lock");
 const owner = join(lock, "owner.json");
 const previous = join(lock, "previous.json");
 const staged = join(lock, "staged.json");
+const nextManifest = join(lock, "manifest.json");
+const nextDigest = join(lock, "manifest.sha256");
 const createOnly = { flag: "wx", flush: true };
 const idPattern = /^(\d{4}-\d\d-\d\dT)(\d\d)(\d\d)(\d\d\.\d{3})-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
@@ -46,22 +50,61 @@ function assertSameFile(path, expected) {
   }
 }
 
-// A writer may still have the displaced file open long after --apply exits.
-// Compare its retained name with the independent, immutable pre-run backup.
+function sha256(bytes) {
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
+function readManifest() {
+  const file = lstatSync(manifestPath, { throwIfNoEntry: false });
+  const digest = lstatSync(digestPath, { throwIfNoEntry: false });
+  if (!file && !digest) return { entries: [], hash: null };
+  if (!file?.isFile() || !digest?.isFile()) throw new Error(`復原清冊或校驗檔缺失或異常：${manifestPath}`);
+  const bytes = readFileSync(manifestPath);
+  const hash = sha256(bytes);
+  if (readFileSync(digestPath, "utf8") !== hash + "\n") throw new Error(`復原清冊校驗失敗：${manifestPath}`);
+  const data = JSON.parse(bytes);
+  if (data?.version !== 1 || !Array.isArray(data.entries) || data.entries.length === 0) {
+    throw new Error(`復原清冊格式錯誤：${manifestPath}`);
+  }
+  const seen = new Set();
+  for (const entry of data.entries) {
+    if (typeof entry?.runId !== "string" || !idPattern.test(entry.runId) || seen.has(entry.runId)
+      || typeof entry.sha256 !== "string" || !/^[0-9a-f]{64}$/.test(entry.sha256)
+      || typeof entry.inode !== "string" || !/^\d+$/.test(entry.inode)) {
+      throw new Error(`復原清冊紀錄無效或重複：${manifestPath}`);
+    }
+    seen.add(entry.runId);
+  }
+  return { entries: data.entries, hash };
+}
+
+// Only installed changes have a displaced file. Neither the archives nor the
+// surviving recovery files alone can tell us which pairs must still exist.
 function checkRecovery(requiredId) {
-  const files = existsSync(recovery) ? readdirSync(recovery).filter(name => name.endsWith(".json")) : [];
-  if (requiredId && !files.includes(`${requiredId}.json`)) {
+  const manifest = readManifest();
+  const directory = lstatSync(recovery, { throwIfNoEntry: false });
+  if (directory && !directory.isDirectory()) throw new Error(`復原目錄異常：${recovery}`);
+  const files = new Set(directory ? readdirSync(recovery).filter(name => name.endsWith(".json")) : []);
+  if (requiredId && !files.has(`${requiredId}.json`)) {
     throw new Error(`缺少本輪復原檔，停止發布。請檢查 ${recovery}/${requiredId}.json`);
   }
-  for (const file of files) {
+  for (const entry of manifest.entries) {
+    const file = `${entry.runId}.json`;
     const path = join(recovery, file);
     const archive = join(logs, "archives", file);
-    if (!lstatSync(path).isFile() || !lstatSync(archive).isFile()) {
-      throw new Error(`復原檔或備份異常，停止發布。請檢查 ${path} 和 ${archive}`);
+    if (!files.delete(file)) throw new Error(`清冊中的復原檔遺失：${path}`);
+    const retained = lstatSync(path, { bigint: true });
+    const backup = lstatSync(archive, { bigint: true, throwIfNoEntry: false });
+    if (!backup?.isFile() || !retained.isFile() || retained.ino.toString() !== entry.inode
+      || (backup.dev === retained.dev && backup.ino === retained.ino)) {
+      throw new Error(`復原檔或備份遺失、遭替換或不再獨立：${path} 和 ${archive}`);
     }
-    assertSameFile(path, readFileSync(archive));
+    const bytes = readFileSync(archive);
+    if (sha256(bytes) !== entry.sha256) throw new Error(`備份與復原清冊不符：${archive}`);
+    assertSameFile(path, bytes);
   }
-  return { checked: files.length, verified: true };
+  if (files.size) throw new Error(`復原檔未列入清冊，請核對歷次套用紀錄：${join(recovery, files.values().next().value)}`);
+  return manifest;
 }
 
 function withWriteLock(runId, action) {
@@ -77,7 +120,7 @@ function withWriteLock(runId, action) {
     return action();
   } finally {
     // A failed recovery or interrupted installation needs manual inspection.
-    if (!existsSync(previous)) {
+    if (!existsSync(previous) && !existsSync(nextManifest) && !existsSync(nextDigest)) {
       rmSync(staged, { force: true });
       rmSync(owner, { force: true });
       rmdirSync(lock);
@@ -85,7 +128,7 @@ function withWriteLock(runId, action) {
   }
 }
 
-function installCandidate(original, bytes, recoveryPath) {
+function installCandidate(original, bytes, recoveryPath, inode) {
   mkdirSync(recovery, { recursive: true });
   if (existsSync(recoveryPath)) throw new Error(`本輪已留存復原檔，禁止覆寫 ${recoveryPath}`);
 
@@ -99,6 +142,7 @@ function installCandidate(original, bytes, recoveryPath) {
   renameSync(sourcePath, previous);
   let retained = false;
   try {
+    if (lstatSync(previous, { bigint: true }).ino.toString() !== inode) throw new Error("套用期間正式檔已遭替換。");
     assertSameFile(previous, original);
     // Keep the actual inode, not a copy. Never unlink its last name, even if
     // another writer recreates the live path before the exclusive install.
@@ -126,7 +170,35 @@ function installCandidate(original, bytes, recoveryPath) {
   assertSameFile(recoveryPath, original);
 }
 
-function applyCandidate(summary, original, events) {
+function installAndRecord(summary, original, bytes, manifest) {
+  const { runId, archivePath } = summary;
+  summary.recoveryPath = join(recovery, `${runId}.json`);
+  const inode = lstatSync(sourcePath, { bigint: true }).ino.toString();
+  const entries = [...manifest.entries, { runId, sha256: summary.sha256, inode }];
+  const next = JSON.stringify({ version: 1, entries }, null, 2) + "\n";
+  try {
+    // Prepare both files before touching the live data. Failed or no-op runs
+    // must never add an entry to the committed history.
+    writeFileSync(nextManifest, next, createOnly);
+    writeFileSync(nextDigest, sha256(next) + "\n", createOnly);
+    if (checkRecovery().hash !== manifest.hash) throw new Error("套用前復原清冊已變動。");
+    assertSameFile(archivePath, original);
+    assertSameFile(sourcePath, original);
+    installCandidate(original, bytes, summary.recoveryPath, inode);
+  } catch (error) {
+    rmSync(nextManifest, { force: true });
+    rmSync(nextDigest, { force: true });
+    throw error;
+  }
+  // A failure between these renames leaves the lock and pending file intact.
+  if (readManifest().hash !== manifest.hash) throw new Error("套用期間復原清冊已變動，保留寫入鎖。");
+  renameSync(nextManifest, manifestPath);
+  renameSync(nextDigest, digestPath);
+  checkRecovery(runId);
+  assertSameFile(sourcePath, bytes);
+}
+
+function applyCandidate(summary, original, events, manifest) {
   const { candidatePath, archivePath, nowMs, updatedAt } = summary;
   const expiredIds = new Set(summary.expiredIds);
   const bytes = readFileSync(candidatePath);
@@ -151,21 +223,18 @@ function applyCandidate(summary, original, events) {
   assertSameFile(candidatePath, bytes);
   assertSameFile(archivePath, original);
   assertSameFile(sourcePath, original);
-  if (changed) {
-    summary.recoveryPath = join(recovery, `${summary.runId}.json`);
-    installCandidate(original, bytes, summary.recoveryPath);
-  }
+  if (changed) installAndRecord(summary, original, bytes, manifest);
   return changed;
 }
 
-function processRun(runId, nowMs, apply) {
+function processRun(runId, nowMs, manifest = null) {
   const updatedAt = `${taipeiTime(nowMs).slice(0, 19)}+08:00`;
   const archivePath = join(logs, "archives", `${runId}.json`);
   const candidatePath = join(logs, "candidates", `${runId}.json`);
   if (!lstatSync(sourcePath).isFile()) throw new Error("正式資料必須是一般檔案。");
   const original = readFileSync(sourcePath);
 
-  if (!apply) {
+  if (!manifest) {
     validate(sourcePath);
     mkdirSync(join(logs, "archives"), { recursive: true });
     writeFileSync(archivePath, original, createOnly);
@@ -181,13 +250,13 @@ function processRun(runId, nowMs, apply) {
   }
   const summary = {
     runId, nowMs, updatedAt, archivePath, candidatePath,
-    sha256: createHash("sha256").update(original).digest("hex"),
+    sha256: sha256(original),
     originalCount: data.events.length,
     expiredIds,
   };
 
-  if (apply) {
-    summary.applied = applyCandidate(summary, original, data.events);
+  if (manifest) {
+    summary.applied = applyCandidate(summary, original, data.events, manifest);
   } else {
     mkdirSync(join(logs, "candidates"), { recursive: true });
     const candidate = expiredIds.length ? JSON.stringify({ ...data, updatedAt, events }, null, 2) + "\n" : original;
@@ -203,22 +272,23 @@ function run(args) {
     if (existsSync(lock)) throw new Error(`寫入鎖已存在，停止備份。請檢查 ${lock}`);
     const nowMs = Date.now();
     const runId = `${taipeiTime(nowMs).replaceAll(":", "")}-${randomUUID()}`;
-    return processRun(runId, nowMs, false);
+    return processRun(runId, nowMs);
   }
   if (args[0] === "--check-recovery" && args.length <= 2) {
     if (args.length === 2) runTime(args[1]);
     if (existsSync(lock)) throw new Error(`寫入鎖已存在，停止發布。請檢查 ${lock}`);
-    return checkRecovery(args[1]);
+    const manifest = checkRecovery(args[1]);
+    if (existsSync(lock) || readManifest().hash !== manifest.hash) {
+      throw new Error("檢查期間有其他寫入程序或復原清冊異動，停止發布。");
+    }
+    return { checked: manifest.entries.length, verified: true };
   }
   if (args.length !== 2 || args[0] !== "--apply") {
     throw new Error("用法：node scripts/archive-events.mjs [--apply RUN_ID | --check-recovery [RUN_ID]]");
   }
   const runId = args[1];
   const nowMs = runTime(runId);
-  return withWriteLock(runId, () => {
-    checkRecovery();
-    return processRun(runId, nowMs, true);
-  });
+  return withWriteLock(runId, () => processRun(runId, nowMs, checkRecovery()));
 }
 
 try {
