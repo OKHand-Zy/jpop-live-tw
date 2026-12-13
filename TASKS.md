@@ -15,7 +15,7 @@
 
 ## 每輪開始
 
-1. 確認指定主機、網路、GitHub 連線及瀏覽器可用。檢查前次執行狀態，避免與另一輪重疊。執行期間盡可能保持主機喚醒。若休眠錯過排程，恢復可用時補跑一次。
+1. 確認指定主機、網路、GitHub 連線及瀏覽器可用。同步前檢查前次執行狀態及 `Logs/events.lock/`。若有其他輪次執行中或鎖仍存在，依「寫入衝突或中斷」停止本輪。執行期間盡可能保持主機喚醒。若休眠錯過排程，恢復可用時補跑一次。
 2. 核對 `origin` 指向 [OKHand-Zy/jpop-live-tw](https://github.com/OKHand-Zy/jpop-live-tw)，發布分支為 `main`。同步遠端最新版本，記錄本輪基準提交。保護未提交的修改與未推送的提交。若同步會覆蓋本機工作，先保留現況並回報。
 3. 讀取 `README.md`、`dist/events.json`、`dist/events.mjs`、`scripts/archive-events.mjs`、`scripts/validate-events.mjs` 和 `.github/workflows/pages.yml`。若同步更新了指令檔，重新讀取兩份文件。
 4. 確認本機 `dist/events.json` 與最新 `origin/main` 一致，且 `Logs/` 已排除於版本追蹤之外。若任一檢查失敗，停止本輪並回報。先依下節備份，再開始查核。
@@ -32,6 +32,7 @@ node scripts/archive-events.mjs
 程式先驗證正式檔，再將完整原檔寫入 `Logs/archives/`。程式會讀回備份，逐位元組核對內容，並執行 `scripts/validate-events.mjs`。通過後才會產生已排除過期場次的候選檔，正式檔維持原樣。
 
 - 保存本輪輸出的 `runId`、`nowMs`、`updatedAt`、`archivePath`、`candidatePath`、`sha256`、`originalCount` 和 `expiredIds`。後續步驟一律使用同一輪的值。
+- `runId` 包含台灣時間與 UUID (通用唯一識別碼)。即使兩輪的 `nowMs` 相同，也必須分別使用各輪的完整 `runId` 和路徑。不得猜測檔名、使用最近一份候選檔或跨輪混用。舊版時間戳記備份保留供查閱，發布時重新建立一輪。
 - 若執行失敗或缺少輸出，記錄錯誤並停止本輪。保留正式檔、原有備份及上次成功基準，略過提交與推送。禁止使用舊備份或手動刪除場次來繼續發布。
 
 ## 場次追蹤期限
@@ -229,7 +230,7 @@ node scripts/archive-events.mjs
 3. 若只有排版、排序或 `updatedAt` 差異，保留原檔與 `updatedAt`，略過提交及推送，直接記錄並通知。若有實質異動，包含只有到期移除的情況，將候選檔的 `updatedAt` 設為程式輸出的 `updatedAt`。將下方路徑換成本輪的 `candidatePath`，執行驗證。
 
    ```sh
-   node scripts/validate-events.mjs "Logs/candidates/2026-12-13T130000.123.json"
+   node scripts/validate-events.mjs "Logs/candidates/2026-12-13T130000.123-a8f32c91-8fe0-4da0-a45d-30f326fc789b.json"
    ```
 
 4. 逐項核對 [AGENTS.md](AGENTS.md) 的資料驗證要求。確定沒有誤刪場次、清空已知資訊或將入場、上架時間誤作開演、開賣時間。若驗證失敗，保留正式檔，記錄失敗原因並回報。
@@ -239,16 +240,16 @@ node scripts/archive-events.mjs
 本節適用於使用者已授權自動發布的每日任務與首次查核。授權涵蓋公開資料查核、管理本機紀錄、更新並提交 `dist/events.json`、推送至 `origin/main`、確認部署、重試可安全恢復的錯誤及回報。符合授權條件時可直接發布，無須逐日詢問。若只獲授權查核，保存候選檔和報告後結束。
 
 1. 再次核對遠端 `main` 與本輪基準。若本機正式檔有其他修改，或待推送範圍包含無關提交，保留現況並停止發布。若遠端已更新，先同步，再建立新一輪完整備份與候選檔。重新合併已確認的異動、比對及驗證。
-2. 將下方的 `NOW_MS` 換成本輪輸出的 13 位數 `nowMs`。程式會核對備份與正式檔、重新計算到期清單並驗證候選檔。全部通過後才會寫入 `dist/events.json`。
+2. 將下方的 `RUN_ID` 換成本輪輸出的完整 `runId`。禁止傳入毫秒數、截短識別碼或省略 UUID。程式會獨占建立 `Logs/events.lock/`，取得鎖後重讀正式檔、核對備份、重新計算到期清單並驗證候選檔。
 
    ```sh
-   node scripts/archive-events.mjs --apply NOW_MS
+   node scripts/archive-events.mjs --apply "RUN_ID"
    ```
 
-   若程式失敗，停止發布並回報。若 `applied` 為 `false`，正式檔未改變，略過提交與推送。若為 `true`，再次驗證正式檔，檢查 Git Diff (版本差異)。若驗證失敗，確認正式檔仍為本輪寫入的版本後，才可用本輪備份復原。保護使用者的其他修改。
+   若程式失敗，停止發布並回報。若 `applied` 為 `false`，略過提交與推送。若為 `true`，核對回傳的 `runId`、`sha256`、`expiredIds` 與本輪一致。再次驗證正式檔，檢查 Git Diff (版本差異)。若驗證失敗或有並行修改，保留現況，禁止直接用備份覆蓋正式檔。
 
-3. 確認差異符合本輪查核結果後，僅提交 `dist/events.json`。將 Commit Message (提交訊息) 中的 `YYYY-MM-DD` 換成當天的台灣日期。
-4. 確認待推送的提交只含本次活動資料，推送至 `origin/main`。以下指令逐步執行，每一步成功且通過上述檢查後才繼續。
+3. 提交前再次確認沒有其他寫入鎖，且 `dist/events.json` 和本輪 `candidatePath` 逐位元組一致。僅提交 `dist/events.json`。將 Commit Message (提交訊息) 中的 `YYYY-MM-DD` 換成當天的台灣日期。
+4. 推送前確認待推送的提交只含本次活動資料，且提交內的 `dist/events.json` 仍與本輪候選檔一致。若有差異，保留現況並停止推送。以下指令逐步執行，每一步成功且通過上述檢查後才繼續。
 
 ```sh
 node scripts/validate-events.mjs
@@ -261,31 +262,37 @@ git push origin main
 5. 確認 GitHub 遠端已收到本次 Git Commit (版本提交)。若推送結果不明，先核對遠端再重試，保留本機提交並避免重複提交。遇到無法安全處理的衝突時，停止推送並回報。
 6. 追蹤該次提交對應的 GitHub Actions (自動化工作流程)，確認 GitHub Pages (靜態網站託管服務) 部署成功，並核對線上 `events.json` 與本輪發布資料一致。若部署失敗或無法驗證，記錄原因、提交及工作流程連結。
 
+### 寫入衝突或中斷
+
+- `--apply` 會在鎖內暫存原檔並比對實際內容，再用 Hard Link (硬連結) 放入通過驗證的檔案。`Logs/` 與 `dist/` 須位於同一檔案系統。切換期間本機正式路徑可能短暫空缺。若路徑已由其他程序寫入，保留該檔並停止發布。
+- 程式在正常結束或可安全復原的錯誤後自行釋放鎖。若鎖仍存在，停止同步、套用、提交及推送。禁止刪鎖、強制覆寫、執行自動復原或改用其他指令繞過保護。
+- 查閱 `Logs/events.lock/owner.json` 內的 `runId` 和 `pid`。回報寫入程序是否仍在執行、正式檔是否存在，以及鎖內的 `previous.json`、`staged.json` 和本輪備份位置。檔案缺失時照實回報。保留所有版本供人工確認，避免覆蓋其他程序的修改。
+
 ## 本機執行紀錄
 
 所有執行紀錄統一保存在專案根目錄下的 `Logs/`。
 
 若目錄不存在，請自動建立。
 
-目錄結構如下。
+以下範例以 `<runId>` 代表程式輸出的完整識別碼。
 
 ```text
 Logs/
 ├── archives/
-│   └── 2026-12-13T130000.123.json
+│   └── <runId>.json
 ├── reports/
-│   ├── 2026-12-13T130000.123.md
+│   ├── <runId>.md
 │   └── latest.md
 ├── snapshots/
-│   └── 2026-12-13T130000.123.json
+│   └── <runId>.json
 ├── diffs/
-│   └── 2026-12-13T130000.123.json
+│   └── <runId>.json
 ├── errors/
-│   └── 2026-12-13T130000.123.log
+│   └── <runId>.log
 ├── pending/
 │   └── pending.json
 ├── candidates/
-│   └── 2026-12-13T130000.123.json
+│   └── <runId>.json
 └── state.json
 ```
 
@@ -354,7 +361,7 @@ Logs/
 ### 檔案管理規則
 
 - 日期一律使用台灣時間。
-- 同一輪的備份、候選檔、報告、快照、差異與錯誤紀錄使用程式輸出的 `runId`，格式為 `YYYY-MM-DDTHHmmss.SSS`。若備份失敗且未取得識別碼，使用本輪開始時間記錄錯誤。
+- 同一輪的備份、候選檔、報告、快照、差異與錯誤紀錄使用程式輸出的 `runId`，格式為 `YYYY-MM-DDTHHmmss.SSS-UUID`。若備份失敗且未取得識別碼，使用本輪開始時間和新 UUID 記錄錯誤。
 - 保留歷史執行紀錄。
 - 不覆寫既有歷史檔案。
 - 紀錄中不得保存密碼、登入憑證、Cookie (瀏覽器識別資料) 或存取權杖。

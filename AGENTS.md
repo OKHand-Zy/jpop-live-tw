@@ -14,7 +14,9 @@
 | [dist/events.json](dist/events.json) | 正式活動資料 |
 | [dist/events.mjs](dist/events.mjs) | 售票狀態、演出結束時間、追蹤期限與排序規則 |
 | [scripts/archive-events.mjs](scripts/archive-events.mjs) | 完整備份、驗證、篩除過期場次與套用候選檔 |
+| [tests/archive-events.test.mjs](tests/archive-events.test.mjs) | 隔離測試備份、到期判斷、並行寫入及中斷保護 |
 | [scripts/validate-events.mjs](scripts/validate-events.mjs) | 活動資料驗證 |
+| [.github/workflows/test-archive.yml](.github/workflows/test-archive.yml) | 備份程式及相關規則異動時執行隔離測試 |
 | [.github/workflows/pages.yml](.github/workflows/pages.yml) | GitHub Actions (自動化工作流程) 驗證及發布設定 |
 | `Logs/` | 本機查核紀錄，排除於版本追蹤之外 |
 
@@ -116,7 +118,8 @@
 - 網頁和每日任務共用 [dist/events.mjs](dist/events.mjs) 的 `isTrackingExpired(event, nowMs)`。逐場從 `endsAt` 起算。若無結束時間，從 `startsAt` 或 `startsOn` 所在台灣日期的隔天零時起算。剛滿 30 天或日期未知時保留該場。
 - 保留網頁的獨立過濾機制。即使每日任務尚未發布，所有清單、搜尋結果和場次統計也要排除過期場次。
 - 每輪同步後，依 [TASKS.md](TASKS.md) 執行 `node scripts/archive-events.mjs`。完整備份當下的 `dist/events.json` 至 `Logs/archives/`，包含原有 `updatedAt`、全部場次與所有欄位。保留每一版備份，禁止覆寫或提交。
-- 讀回備份，逐位元組比對正式檔，並以 `scripts/validate-events.mjs` 驗證。全部通過後，才可在候選檔移除過期場次。僅在獲授權發布時，使用同一輪的 `--apply` 寫回正式檔。
+- 每輪使用程式回傳的完整 `runId`。其中包含台灣時間與 UUID (通用唯一識別碼)。同一毫秒可以有多輪，禁止只靠 `nowMs`、日期或最新檔案選取備份和候選檔。
+- 讀回備份，逐位元組比對正式檔，並以 `scripts/validate-events.mjs` 驗證。全部通過後，才可在候選檔移除過期場次。僅在獲授權發布時，以 `node scripts/archive-events.mjs --apply RUN_ID` 寫回正式檔。將 `RUN_ID` 換成本輪的完整 `runId`。
 - 若備份或驗證失敗、正式檔已變動，或移除清單與本輪到期場次不一致，保留正式檔，停止發布並回報。售票平台是否下架不影響到期判斷。
 
 ### 售票狀態判斷原則
@@ -129,6 +132,15 @@
 - 若現有欄位無法正確呈現異動，列入待查清單。
 
 ## 資料保護
+
+### 並行寫入與中斷
+
+- 每日任務的所有寫入程序共用 `Logs/events.lock/` 的 File Lock (檔案鎖)。請透過 `--apply` 取得鎖、重讀資料並套用。禁止直接複製候選檔覆蓋正式檔。鎖存在期間，其他任務須停止同步與寫入。
+- 未遵守鎖的程序仍可能修改檔案。程式會保留並核對實際移出的原檔，只在正式路徑空缺時放入驗證過的資料。發生衝突時，保護外部修改，停止提交及推送。
+- 若寫入中斷或無法安全復原，保留鎖、備份和相關檔案。依 [TASKS.md](TASKS.md) 回報。禁止依鎖的存留時間自行清除、強制覆寫或重試。
+- 修改備份或套用流程後，執行 `node --test tests/archive-events.test.mjs`。只在隔離副本重現異常，清理本次測試建立的暫存目錄。禁止清空正式 `Logs/`。
+
+### 來源異常
 
 若發生以下情況，保留該來源上一次成功確認的資料。
 

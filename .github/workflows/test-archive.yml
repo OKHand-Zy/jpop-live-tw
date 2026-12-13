@@ -1,0 +1,34 @@
+name: Test event archiving
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/archive-events.mjs'
+      - 'scripts/validate-events.mjs'
+      - 'dist/events.mjs'
+      - 'tests/archive-events.test.mjs'
+      - '.github/workflows/test-archive.yml'
+  pull_request:
+    paths:
+      - 'scripts/archive-events.mjs'
+      - 'scripts/validate-events.mjs'
+      - 'dist/events.mjs'
+      - 'tests/archive-events.test.mjs'
+      - '.github/workflows/test-archive.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: node --test tests/archive-events.test.mjs

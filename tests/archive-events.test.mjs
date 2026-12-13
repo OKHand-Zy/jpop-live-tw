@@ -1,0 +1,279 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import {
+  copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync,
+  rmSync, writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { selectEvents } from "../dist/events.mjs";
+
+const cutoff = Date.parse("2026-12-16T00:00:00+08:00");
+const event = (id, extra = {}) => ({
+  id, artist: "Test", title: id, organizer: null, venue: null, platform: "ibon",
+  url: "https://ticket.ibon.com.tw/ActivityInfo/Details/1",
+  startsAt: null, endsAt: null, salesStartAt: null, salesEndAt: null, ...extra,
+});
+const current = [event("unknown"), event("future", { startsOn: "2027-01-01" })];
+const ending = [
+  event("explicit", { endsAt: "2026-11-16T00:00:00+08:00" }),
+  event("start", { startsAt: "2026-11-15T18:00:00+08:00" }),
+  event("date", { startsOn: "2026-11-15" }),
+];
+const read = path => JSON.parse(readFileSync(path));
+const write = (path, data) => writeFileSync(path, JSON.stringify(data));
+
+// Imported only into the isolated CLI process. Run a real second writer at the
+// filesystem boundary, without timers or test-only branches in the application.
+function intercept(mode) {
+  const { execFileSync, spawnSync } = process.getBuiltinModule("node:child_process");
+  const { syncBuiltinESMExports } = process.getBuiltinModule("node:module");
+  const fs = process.getBuiltinModule("node:fs");
+  const { renameSync, linkSync } = fs;
+  let oldFile;
+  function externalEdit(label) {
+    execFileSync(process.execPath, ["-e", `
+      const fs = require("node:fs");
+      const data = JSON.parse(fs.readFileSync("external.json"));
+      data.events[0].title = process.argv[1];
+      fs.writeFileSync("dist/events.json", JSON.stringify(data));
+    `, label]);
+  }
+  fs.renameSync = (from, to) => {
+    if (!from.endsWith("/dist/events.json")) return renameSync(from, to);
+    if (mode === "contender") {
+      const clock = "data:text/javascript," + encodeURIComponent("Date.now = () => " + Date.now());
+      const result = spawnSync(process.execPath, ["--import", clock, "scripts/archive-events.mjs", "--apply", process.argv[3]], {
+        encoding: "utf8",
+      });
+      const owner = JSON.parse(fs.readFileSync("Logs/events.lock/owner.json"));
+      fs.writeFileSync("contender.json", JSON.stringify({
+        status: result.status, stderr: result.stderr, lockIntact: owner.pid === process.pid,
+      }));
+    }
+    if (mode === "open") oldFile = fs.openSync(from, "a");
+    if (mode === "before" || mode === "both") externalEdit("before");
+    renameSync(from, to);
+    if (mode === "interrupt") process.exit(77);
+    if (mode === "after" || mode === "both") externalEdit("after");
+  };
+  fs.linkSync = (from, to) => {
+    if (mode === "unsupported" || (mode === "io" && from.endsWith("/staged.json") && to.endsWith("/dist/events.json"))) {
+      throw new Error("simulated link failure");
+    }
+    linkSync(from, to);
+    if (mode === "open" && to.endsWith("/dist/events.json")) {
+      fs.writeSync(oldFile, " ");
+      fs.closeSync(oldFile);
+    }
+    if (mode === "late" && to.endsWith("/dist/events.json")) externalEdit("late");
+  };
+  syncBuiltinESMExports();
+}
+
+function project(t, events = current, now = cutoff + 1) {
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "jpop-archive-test-")));
+  t.after(() => {
+    rmSync(dir, { recursive: true, force: true });
+    assert.equal(existsSync(dir), false);
+  });
+  const path = name => join(dir, name);
+  for (const folder of ["scripts", "dist"]) mkdirSync(path(folder));
+  for (const name of ["scripts/archive-events.mjs", "scripts/validate-events.mjs", "dist/events.mjs"]) {
+    copyFileSync(new URL("../" + name, import.meta.url), path(name));
+  }
+  const source = path("dist/events.json");
+  const lock = path("Logs/events.lock");
+  const original = Buffer.from(JSON.stringify({ updatedAt: "2026-12-13T13:00:00+08:00", events }) + "\r\n");
+  writeFileSync(source, original);
+  writeFileSync(path("external.json"), original);
+
+  function cli(args = [], mode = "") {
+    const preload = `Date.now = () => ${now};` + (mode ? `(${intercept})(${JSON.stringify(mode)});` : "");
+    const result = spawnSync(process.execPath, [
+      "--import", "data:text/javascript," + encodeURIComponent(preload), "scripts/archive-events.mjs", ...args,
+    ], { cwd: dir, encoding: "utf8", timeout: 15000 });
+    if (result.error) throw result.error;
+    return result;
+  }
+  function success(args, mode) {
+    const { status, stdout, stderr } = cli(args, mode);
+    assert.equal(status, 0, stderr);
+    assert.equal(existsSync(lock), false);
+    return JSON.parse(stdout);
+  }
+  function prepare() {
+    const run = success();
+    assert.equal(run.nowMs, now);
+    assert.equal(run.archivePath, path("Logs/archives/" + run.runId + ".json"));
+    assert.equal(run.candidatePath, path("Logs/candidates/" + run.runId + ".json"));
+    assert.deepEqual(readFileSync(source), original);
+    assert.deepEqual(readFileSync(run.archivePath), original);
+    assert.equal(run.sha256, createHash("sha256").update(original).digest("hex"));
+    return run;
+  }
+  function change(run, title = "scheduled") {
+    const candidate = read(run.candidatePath);
+    candidate.updatedAt = run.updatedAt;
+    candidate.events[0].title = title;
+    write(run.candidatePath, candidate);
+  }
+  function apply(run, mode) {
+    return success(["--apply", run.runId], mode);
+  }
+  function reject(id, reason, mode) {
+    const result = cli(["--apply", id], mode);
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, reason);
+    assert.equal(result.stdout, "");
+  }
+  return { path, source, lock, original, prepare, change, apply, reject, cli };
+}
+
+test("two runs in the same millisecond have independent archives and candidates", t => {
+  const p = project(t);
+  const a = p.prepare();
+  const b = p.prepare();
+  assert.equal(a.nowMs, b.nowMs);
+  assert.notEqual(a.runId, b.runId);
+  assert.equal(readdirSync(p.path("Logs/archives")).length, 2);
+  assert.equal(readdirSync(p.path("Logs/candidates")).length, 2);
+  p.change(a, "first");
+  p.change(b, "second");
+  p.reject(String(a.nowMs), /runId/);
+  p.reject("../" + a.runId, /runId/);
+  assert.equal(p.apply(b).applied, true);
+  assert.equal(read(p.source).events[0].title, "second");
+  p.reject(a.runId, /不符/);
+  assert.equal(read(p.source).events[0].title, "second");
+  for (const run of [a, b]) assert.deepEqual(readFileSync(run.archivePath), p.original);
+});
+
+test("another --apply is rejected while the lock owner commits", t => {
+  const p = project(t);
+  const run = p.prepare();
+  p.change(run);
+  assert.equal(p.apply(run, "contender").applied, true);
+  const result = read(p.path("contender.json"));
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /寫入鎖/);
+  assert.equal(result.lockIntact, true);
+  assert.equal(read(p.source).events[0].title, "scheduled");
+});
+
+for (const [mode, reason, point] of [
+  ["before", /不符/, "between the final check and rename"],
+  ["after", /EEXIST/, "between rename and exclusive install"],
+  ["late", /不符/, "immediately after install"],
+]) {
+  test("keeps an external edit " + point, t => {
+    const p = project(t);
+    const run = p.prepare();
+    p.change(run);
+    p.reject(run.runId, reason, mode);
+    const expected = JSON.parse(p.original);
+    expected.events[0].title = mode;
+    assert.equal(readFileSync(p.source, "utf8"), JSON.stringify(expected));
+    assert.deepEqual(readFileSync(run.archivePath), p.original);
+    assert.equal(existsSync(p.lock), false);
+  });
+}
+
+test("two different concurrent edits are both retained for review", t => {
+  const p = project(t);
+  const run = p.prepare();
+  p.change(run);
+  p.reject(run.runId, /無法安全復原/, "both");
+  assert.equal(read(p.source).events[0].title, "after");
+  assert.equal(read(join(p.lock, "previous.json")).events[0].title, "before");
+  p.reject(run.runId, /寫入鎖/);
+  assert.equal(read(join(p.lock, "owner.json")).runId, run.runId);
+});
+
+test("a late edit through an open file descriptor is kept for recovery", t => {
+  const p = project(t);
+  const run = p.prepare();
+  p.change(run);
+  p.reject(run.runId, /previous.json/, "open");
+  assert.equal(readFileSync(join(p.lock, "previous.json"), "utf8"), p.original.toString() + " ");
+  assert.deepEqual(readFileSync(run.archivePath), p.original);
+  p.reject(run.runId, /寫入鎖/);
+});
+
+test("an interrupted write leaves a recoverable original and blocks another run", t => {
+  const p = project(t);
+  const run = p.prepare();
+  p.change(run);
+  assert.equal(p.cli(["--apply", run.runId], "interrupt").status, 77);
+  p.reject(run.runId, /寫入鎖/);
+  assert.match(p.cli().stderr, /寫入鎖/);
+  assert.deepEqual(readFileSync(join(p.lock, "previous.json")), p.original);
+  assert.deepEqual(readFileSync(run.archivePath), p.original);
+});
+
+for (const mode of ["unsupported", "io"]) {
+  test("preserves the original when linking fails: " + mode, t => {
+    const p = project(t);
+    const run = p.prepare();
+    p.change(run);
+    p.reject(run.runId, /simulated link failure/, mode);
+    assert.deepEqual(readFileSync(p.source), p.original);
+    assert.equal(existsSync(p.lock), false);
+  });
+}
+
+for (const offset of [-1, 0, 1]) {
+  test("30-day boundary, offset in ms " + offset, t => {
+    const all = [...ending, ...current];
+    const now = cutoff + offset;
+    const p = project(t, all, now);
+    const run = p.prepare();
+    const expected = offset > 0 ? current : all;
+    assert.deepEqual(run.expiredIds, offset > 0 ? ending.map(e => e.id) : []);
+    assert.deepEqual(read(run.candidatePath).events, expected);
+    assert.deepEqual(selectEvents(all, { now, status: "ended" }).map(e => e.id).sort(),
+      offset > 0 ? [] : ending.map(e => e.id).sort());
+    assert.equal(p.apply(run).applied, offset > 0);
+    assert.deepEqual(readFileSync(run.archivePath), p.original);
+    if (offset > 0) assert.deepEqual(read(p.source), { events: current, updatedAt: run.updatedAt });
+    else assert.deepEqual(readFileSync(p.source), p.original);
+  });
+}
+
+test("invalid candidates and tampered backups cannot modify the original or strand the lock", t => {
+  const p = project(t, [...ending, ...current]);
+  const run = p.prepare();
+  for (const events of [[], [...current, ending[0]], [...current, current[0]]]) {
+    write(run.candidatePath, { updatedAt: run.updatedAt, events });
+    p.reject(run.runId, /移除清單|重複/);
+    assert.deepEqual(readFileSync(p.source), p.original);
+    assert.equal(existsSync(p.lock), false);
+  }
+  writeFileSync(run.archivePath, "{}");
+  p.reject(run.runId, /不符/);
+  rmSync(run.archivePath);
+  p.reject(run.runId, /ENOENT/);
+  assert.deepEqual(readFileSync(p.source), p.original);
+  assert.equal(existsSync(p.lock), false);
+});
+
+test("an unavailable archive directory prevents creation of any candidate", t => {
+  const p = project(t, ending);
+  mkdirSync(p.path("Logs"));
+  writeFileSync(p.path("Logs/archives"), "blocked");
+  const result = p.cli();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /EEXIST|ENOTDIR/);
+  assert.equal(existsSync(p.path("Logs/candidates")), false);
+  assert.deepEqual(readFileSync(p.source), p.original);
+});
+
+test("a reordered candidate alone leaves the original bytes and updatedAt unchanged", t => {
+  const p = project(t);
+  const run = p.prepare();
+  write(run.candidatePath, { updatedAt: run.updatedAt, events: [...current].reverse() });
+  assert.equal(p.apply(run).applied, false);
+  assert.deepEqual(readFileSync(p.source), p.original);
+});
