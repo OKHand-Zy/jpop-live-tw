@@ -1,4 +1,4 @@
-import { formatDate, formatTime, getEventState, getMonthKey, selectEvents } from "./events.mjs";
+import { formatDate, formatTime, getEventState, getMonthKey, selectEvents } from "./events.mjs?v=b61c36e";
 
 const platforms = {
   kktix: "KKTIX",

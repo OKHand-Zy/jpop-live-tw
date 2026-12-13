@@ -1,6 +1,7 @@
 const minute = 60_000;
 const hour = 60 * minute;
 const day = 24 * hour;
+const trackingPeriodAfterEnd = 30 * day;
 const timeZone = "Asia/Taipei";
 const dateOnlyPattern = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -65,6 +66,11 @@ function performanceEnd(event) {
   return Date.parse(`${taipeiDateKey(start)}T00:00:00+08:00`) + day;
 }
 
+export function isTrackingExpired(event, nowMs = Date.now()) {
+  const end = performanceEnd(event);
+  return end !== null && nowMs > end + trackingPeriodAfterEnd;
+}
+
 function remainingTime(duration) {
   if (duration >= day) return `${Math.floor(duration / day)} 天`;
   if (duration >= hour) return `${Math.floor(duration / hour)} 小時`;
@@ -114,6 +120,7 @@ export function selectEvents(events, { status = "all", query = "", platform = "a
   return events
     .filter((event) => {
       if (platform !== "all" && platform !== event.platform) return false;
+      if (isTrackingExpired(event, now)) return false;
       const text = normalize([event.artist, event.title, event.organizer, event.venue, event.platform].join(" "));
       return terms.every((term) => text.includes(term));
     })
