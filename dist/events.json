@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T17:38:06+08:00",
+  "updatedAt": "2026-12-13T13:07:15+08:00",
   "events": [
     {
       "id": "kana-boon-taipei-2026-11-15",
@@ -134,7 +134,7 @@
     },
     {
       "id": "seishun-gunzouroku-marie-louise-taipei-2026-12-13",
-      "artist": "青春群像錄、Marie Louise",
+      "artist": "青春群像錄",
       "title": "青春群像錄初次台北巡演2026 with Marie Louise",
       "organizer": "Superfurry music 超多毛、2st Records",
       "startsAt": "2026-12-13T19:30:00+08:00",
@@ -143,7 +143,9 @@
       "salesEndAt": null,
       "venue": "野地方 Wildlab",
       "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/39962",
-      "platform": "ibon"
+      "platform": "ibon",
+      "salesNote": "2026/09/18–12/03 已購且未退票的有效訂單，可於 12/13 19:30 前依 ibon 公告申請票面全額退費，免退票手續費（郵資及取票費不退）。",
+      "performanceNote": "Marie Louise 不參演，改由青春群像錄單獨演出 80 分鐘；開演時間不變。主辦公告入場觀眾可獲贈 Marie Louise 專輯。"
     },
     {
       "id": "sokabe-keiichi-2026-12-13",
@@ -254,7 +256,7 @@
       "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/40003",
       "platform": "ibon",
       "salesKind": "免費票登記",
-      "salesNote": "免費票採先到先得，額滿截止。每筆另收 NT$30 取票手續費。"
+      "salesNote": "免費票採先到先得，額滿截止。每筆另收 NT$30 取票手續費。已購原付費票者，請於 12/19 15:00–18:00 持紙本票券至現場退款櫃台，每張退 NT$1,200 現金；特典差額及手續費不退。"
     },
     {
       "id": "atarayo-2026-12-19",
@@ -707,6 +709,20 @@
       "platform": "kktix"
     },
     {
+      "id": "myth-and-roid-taipei-2027-01-23",
+      "artist": "MYTH & ROID",
+      "title": "MYTH & ROID Tour 2026-2027 “I know your fire” 台北場",
+      "organizer": "好玩國際／開拓動漫",
+      "startsAt": "2027-01-23T18:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-11-08T11:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "CLAPPER STUDIO",
+      "url": "https://ticketplus.com.tw/activity/03627ec8454b37cf8fc712b763261a47",
+      "platform": "ticketplus",
+      "soldOut": true
+    },
+    {
       "id": "one-or-eight-2027-01-24",
       "artist": "ONE OR EIGHT",
       "title": "ONE OR EIGHT 2026-2027巡迴演唱會 -V8- 台北站",
@@ -960,7 +976,8 @@
       "venue": "台北流行音樂中心 表演廳",
       "url": "https://ticketplus.com.tw/activity/3b0754abc872212b1cadfd4d8cd4f8bd",
       "platform": "ticketplus",
-      "salesNote": "本場採實名制售票。"
+      "salesNote": "本場採實名制售票。",
+      "soldOut": true
     },
     {
       "id": "mahiru-2027-03-27",
