@@ -17,7 +17,7 @@
 
 1. 確認指定主機、網路、GitHub 連線及瀏覽器可用。同步前檢查前次執行狀態及 `Logs/events.lock/`。若有其他輪次執行中或鎖仍存在，依「寫入衝突或中斷」停止本輪。執行期間盡可能保持主機喚醒。若休眠錯過排程，恢復可用時補跑一次。
 2. 核對 `origin` 指向 [OKHand-Zy/jpop-live-tw](https://github.com/OKHand-Zy/jpop-live-tw)，發布分支為 `main`。同步遠端最新版本，記錄本輪基準提交。保護未提交的修改與未推送的提交。若同步會覆蓋本機工作，先保留現況並回報。
-3. 讀取 `README.md`、`dist/events.json`、`dist/events.mjs`、`scripts/archive-events.mjs`、`scripts/validate-events.mjs` 和 `.github/workflows/pages.yml`。若同步更新了指令檔，重新讀取兩份文件。
+3. 讀取 `README.md`、`dist/events.json`、`dist/events.mjs`、`scripts/archive-events.mjs`、`scripts/validate-events.mjs` 和 `.github/workflows/pages.yml`。若同步更新了指令檔，重新讀取兩份文件。執行 `node scripts/archive-events.mjs --check-recovery`，逐一比對保留的復原檔及同輪備份。若檢查失敗，依「寫入衝突或中斷」停止本輪並回報。
 4. 確認本機 `dist/events.json` 與最新 `origin/main` 一致，且 `Logs/` 已排除於版本追蹤之外。若任一檢查失敗，停止本輪並回報。先依下節備份，再開始查核。
 5. 讀取 `Logs/state.json`、上次成功快照及 `Logs/pending/pending.json`。首次執行時從已知活動開始。將六站的結果寫入同一輪報告與快照。單站失敗時記錄原因、保留該站上次成功的資料，繼續查核其他平台。
 
@@ -240,22 +240,24 @@ node scripts/archive-events.mjs
 本節適用於使用者已授權自動發布的每日任務與首次查核。授權涵蓋公開資料查核、管理本機紀錄、更新並提交 `dist/events.json`、推送至 `origin/main`、確認部署、重試可安全恢復的錯誤及回報。符合授權條件時可直接發布，無須逐日詢問。若只獲授權查核，保存候選檔和報告後結束。
 
 1. 再次核對遠端 `main` 與本輪基準。若本機正式檔有其他修改，或待推送範圍包含無關提交，保留現況並停止發布。若遠端已更新，先同步，再建立新一輪完整備份與候選檔。重新合併已確認的異動、比對及驗證。
-2. 將下方的 `RUN_ID` 換成本輪輸出的完整 `runId`。禁止傳入毫秒數、截短識別碼或省略 UUID。程式會獨占建立 `Logs/events.lock/`，取得鎖後重讀正式檔、核對備份、重新計算到期清單並驗證候選檔。
+2. 將下方所有 `RUN_ID` 換成本輪輸出的完整 `runId`。禁止傳入毫秒數、截短識別碼或省略 UUID。所有每日寫入只允許經由以下指令。禁止沿用直接搬移、複製或覆寫檔案的舊流程。程式會獨占建立 `Logs/events.lock/`，取得鎖後檢查歷次復原檔、重讀正式檔、核對備份、重新計算到期清單並驗證候選檔。
 
    ```sh
    node scripts/archive-events.mjs --apply "RUN_ID"
    ```
 
-   若程式失敗，停止發布並回報。若 `applied` 為 `false`，略過提交與推送。若為 `true`，核對回傳的 `runId`、`sha256`、`expiredIds` 與本輪一致。再次驗證正式檔，檢查 Git Diff (版本差異)。若驗證失敗或有並行修改，保留現況，禁止直接用備份覆蓋正式檔。
+   若程式失敗，停止發布並回報。若 `applied` 為 `false`，略過提交與推送。若為 `true`，記錄 `recoveryPath`，核對回傳的 `runId`、`sha256`、`expiredIds` 與本輪一致。再次驗證正式檔，檢查 Git Diff (版本差異)。若驗證失敗或有並行修改，保留現況，禁止直接用備份覆蓋正式檔。
 
-3. 提交前再次確認沒有其他寫入鎖，且 `dist/events.json` 和本輪 `candidatePath` 逐位元組一致。僅提交 `dist/events.json`。將 Commit Message (提交訊息) 中的 `YYYY-MM-DD` 換成當天的台灣日期。
+3. 提交前及推送前各執行一次 `--check-recovery "RUN_ID"`。指令會要求本輪復原檔存在，並核對所有復原檔。每次都必須正常結束且回傳 `verified: true`。任一步驟失敗就停止發布。提交前再次確認沒有其他寫入鎖，且 `dist/events.json` 和本輪 `candidatePath` 逐位元組一致。僅提交 `dist/events.json`。將 Commit Message (提交訊息) 中的 `YYYY-MM-DD` 換成當天的台灣日期。
 4. 推送前確認待推送的提交只含本次活動資料，且提交內的 `dist/events.json` 仍與本輪候選檔一致。若有差異，保留現況並停止推送。以下指令逐步執行，每一步成功且通過上述檢查後才繼續。
 
 ```sh
 node scripts/validate-events.mjs
 git diff -- dist/events.json
+node scripts/archive-events.mjs --check-recovery "RUN_ID"
 git add -- dist/events.json
 git commit --only -m "Update J-POP Taiwan concert events - YYYY-MM-DD" -- dist/events.json
+node scripts/archive-events.mjs --check-recovery "RUN_ID"
 git push origin main
 ```
 
@@ -265,6 +267,7 @@ git push origin main
 ### 寫入衝突或中斷
 
 - `--apply` 會在鎖內暫存原檔並比對實際內容，再用 Hard Link (硬連結) 放入通過驗證的檔案。`Logs/` 與 `dist/` 須位於同一檔案系統。切換期間本機正式路徑可能短暫空缺。若路徑已由其他程序寫入，保留該檔並停止發布。
+- 其他程序若仍開著舊檔，可能在 `--apply` 結束後才寫入。若復原檔與備份不同，停止提交及推送，記錄異常的 `runId`、兩個檔案的路徑與 SHA-256 (雜湊值)。保留正式檔、備份、復原檔、候選檔及未推送的提交，交由使用者確認。禁止自動合併、還原或清空復原檔。
 - 程式在正常結束或可安全復原的錯誤後自行釋放鎖。若鎖仍存在，停止同步、套用、提交及推送。禁止刪鎖、強制覆寫、執行自動復原或改用其他指令繞過保護。
 - 查閱 `Logs/events.lock/owner.json` 內的 `runId` 和 `pid`。回報寫入程序是否仍在執行、正式檔是否存在，以及鎖內的 `previous.json`、`staged.json` 和本輪備份位置。檔案缺失時照實回報。保留所有版本供人工確認，避免覆蓋其他程序的修改。
 
@@ -279,6 +282,8 @@ git push origin main
 ```text
 Logs/
 ├── archives/
+│   └── <runId>.json
+├── recovery/
 │   └── <runId>.json
 ├── reports/
 │   ├── <runId>.md
@@ -299,6 +304,10 @@ Logs/
 ### archives/
 
 每輪保存清理前完整的 `dist/events.json`，包含所有即將移除的場次及原有 `updatedAt`。備份只留在執行主機，禁止覆寫、刪除或推送。即使同日重跑也要建立新檔。
+
+### recovery/
+
+正式檔被替換時，保留原檔本身。延後寫入的資料會留在此處，獨立備份維持原樣。無異動的輪次不建立復原檔。禁止自動清除、覆寫或推送。報告須記錄復原檔路徑與每次比對結果。
 
 ### reports/
 
@@ -453,6 +462,7 @@ Commit 連結：
 
 完整備份：
 備份驗證：
+復原檔與比對結果：
 每日報告：
 資料快照：
 差異紀錄：

@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
-  copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync,
-  rmSync, writeFileSync,
+  closeSync, copyFileSync, existsSync, fstatSync, mkdirSync, mkdtempSync, openSync,
+  readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync, writeSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -31,7 +31,7 @@ function intercept(mode) {
   const { execFileSync, spawnSync } = process.getBuiltinModule("node:child_process");
   const { syncBuiltinESMExports } = process.getBuiltinModule("node:module");
   const fs = process.getBuiltinModule("node:fs");
-  const { renameSync, linkSync } = fs;
+  const { renameSync, linkSync, rmSync } = fs;
   let oldFile;
   function externalEdit(label) {
     execFileSync(process.execPath, ["-e", `
@@ -53,11 +53,18 @@ function intercept(mode) {
         status: result.status, stderr: result.stderr, lockIntact: owner.pid === process.pid,
       }));
     }
-    if (mode === "open") oldFile = fs.openSync(from, "a");
+    if (mode === "open" || mode === "after-check") oldFile = fs.openSync(from, "a");
     if (mode === "before" || mode === "both") externalEdit("before");
     renameSync(from, to);
     if (mode === "interrupt") process.exit(77);
     if (mode === "after" || mode === "both") externalEdit("after");
+  };
+  fs.rmSync = (path, options) => {
+    if (mode === "after-check" && path.endsWith("/previous.json")) {
+      fs.writeSync(oldFile, " ");
+      fs.closeSync(oldFile);
+    }
+    return rmSync(path, options);
   };
   fs.linkSync = (from, to) => {
     if (mode === "unsupported" || (mode === "io" && from.endsWith("/staged.json") && to.endsWith("/dist/events.json"))) {
@@ -104,14 +111,14 @@ function project(t, events = current, now = cutoff + 1) {
     assert.equal(existsSync(lock), false);
     return JSON.parse(stdout);
   }
-  function prepare() {
+  function prepare(expected = original) {
     const run = success();
     assert.equal(run.nowMs, now);
     assert.equal(run.archivePath, path("Logs/archives/" + run.runId + ".json"));
     assert.equal(run.candidatePath, path("Logs/candidates/" + run.runId + ".json"));
-    assert.deepEqual(readFileSync(source), original);
-    assert.deepEqual(readFileSync(run.archivePath), original);
-    assert.equal(run.sha256, createHash("sha256").update(original).digest("hex"));
+    assert.deepEqual(readFileSync(source), expected);
+    assert.deepEqual(readFileSync(run.archivePath), expected);
+    assert.equal(run.sha256, createHash("sha256").update(expected).digest("hex"));
     return run;
   }
   function change(run, title = "scheduled") {
@@ -202,6 +209,80 @@ test("a late edit through an open file descriptor is kept for recovery", t => {
   p.reject(run.runId, /寫入鎖/);
 });
 
+test("a write after the last previous.json check survives lock cleanup and stops publication", t => {
+  const p = project(t);
+  const run = p.prepare();
+  p.change(run);
+  p.reject(run.runId, /recovery/, "after-check");
+  const recovery = p.path("Logs/recovery/" + run.runId + ".json");
+  assert.equal(readFileSync(recovery, "utf8"), p.original.toString() + " ");
+  assert.deepEqual(readFileSync(run.archivePath), p.original);
+  assert.deepEqual(readFileSync(p.source), readFileSync(run.candidatePath));
+  assert.equal(p.cli(["--check-recovery"]).status, 1);
+});
+
+test("a different process can write to the displaced file even after --apply exits", t => {
+  const p = project(t);
+  const run = p.prepare();
+  p.change(run);
+  const fd = openSync(p.source, "r+");
+  try {
+    const result = p.apply(run);
+    assert.equal(result.applied, true);
+    assert.ok(fstatSync(fd).nlink > 0, "old file has lost its last name");
+    assert.equal(result.recoveryPath, p.path("Logs/recovery/" + run.runId + ".json"));
+    assert.equal(statSync(result.recoveryPath).ino, fstatSync(fd).ino);
+    assert.notEqual(statSync(run.archivePath).ino, fstatSync(fd).ino);
+    assert.equal(p.cli(["--check-recovery", run.runId]).status, 0);
+    const edit = Buffer.from(p.original.toString().replace('"title":"unknown"', '"title":"outside"'));
+    writeSync(fd, edit, 0, edit.length, 0);
+    assert.deepEqual(readFileSync(result.recoveryPath), edit);
+    assert.deepEqual(readFileSync(run.archivePath), p.original);
+    assert.deepEqual(readFileSync(p.source), readFileSync(run.candidatePath));
+    const check = p.cli(["--check-recovery"]);
+    assert.equal(check.status, 1);
+    assert.match(check.stderr, new RegExp(run.runId));
+    const next = p.prepare(readFileSync(run.candidatePath));
+    p.change(next, "next");
+    p.reject(next.runId, /recovery/);
+    assert.deepEqual(readFileSync(result.recoveryPath), edit);
+  } finally {
+    closeSync(fd);
+  }
+});
+
+test("a check for the newest run also catches edits to older recovery files", t => {
+  const p = project(t);
+  const first = p.prepare();
+  p.change(first, "first");
+  const old = p.apply(first);
+  const second = p.prepare(readFileSync(first.candidatePath));
+  p.change(second, "second");
+  const latest = p.apply(second);
+  const check = () => p.cli(["--check-recovery", second.runId]);
+  assert.deepEqual(JSON.parse(check().stdout), { checked: 2, verified: true });
+  writeFileSync(old.recoveryPath, "delayed write");
+  const conflict = check();
+  assert.equal(conflict.status, 1);
+  assert.ok(conflict.stderr.includes(first.runId));
+  assert.deepEqual(readFileSync(latest.recoveryPath), readFileSync(first.candidatePath));
+  assert.deepEqual(readFileSync(p.source), readFileSync(second.candidatePath));
+});
+
+test("missing recovery and archive files prevent verification of the applied run", t => {
+  const p = project(t);
+  const run = p.prepare();
+  p.change(run);
+  const result = p.apply(run);
+  const check = () => p.cli(["--check-recovery", run.runId]);
+  rmSync(run.archivePath);
+  assert.equal(check().status, 1);
+  rmSync(result.recoveryPath);
+  const missing = check();
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /缺少本輪復原檔/);
+});
+
 test("an interrupted write leaves a recoverable original and blocks another run", t => {
   const p = project(t);
   const run = p.prepare();
@@ -220,6 +301,8 @@ for (const mode of ["unsupported", "io"]) {
     p.change(run);
     p.reject(run.runId, /simulated link failure/, mode);
     assert.deepEqual(readFileSync(p.source), p.original);
+    assert.equal(statSync(p.source).nlink, 1);
+    assert.equal(existsSync(p.path("Logs/recovery/" + run.runId + ".json")), false);
     assert.equal(existsSync(p.lock), false);
   });
 }

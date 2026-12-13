@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import {
-  existsSync, linkSync, lstatSync, mkdirSync, readFileSync, renameSync, rmdirSync, rmSync, writeFileSync,
+  existsSync, linkSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, rmSync, writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,6 +12,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const sourcePath = join(root, "dist/events.json");
 const validator = join(root, "scripts/validate-events.mjs");
 const logs = join(root, "Logs");
+const recovery = join(logs, "recovery");
 const lock = join(logs, "events.lock");
 const owner = join(lock, "owner.json");
 const previous = join(lock, "previous.json");
@@ -45,6 +46,24 @@ function assertSameFile(path, expected) {
   }
 }
 
+// A writer may still have the displaced file open long after --apply exits.
+// Compare its retained name with the independent, immutable pre-run backup.
+function checkRecovery(requiredId) {
+  const files = existsSync(recovery) ? readdirSync(recovery).filter(name => name.endsWith(".json")) : [];
+  if (requiredId && !files.includes(`${requiredId}.json`)) {
+    throw new Error(`缺少本輪復原檔，停止發布。請檢查 ${recovery}/${requiredId}.json`);
+  }
+  for (const file of files) {
+    const path = join(recovery, file);
+    const archive = join(logs, "archives", file);
+    if (!lstatSync(path).isFile() || !lstatSync(archive).isFile()) {
+      throw new Error(`復原檔或備份異常，停止發布。請檢查 ${path} 和 ${archive}`);
+    }
+    assertSameFile(path, readFileSync(archive));
+  }
+  return { checked: files.length, verified: true };
+}
+
 function withWriteLock(runId, action) {
   // mkdir is exclusive. A second writer must never remove the first writer's lock.
   try {
@@ -66,7 +85,10 @@ function withWriteLock(runId, action) {
   }
 }
 
-function installCandidate(original, bytes) {
+function installCandidate(original, bytes, recoveryPath) {
+  mkdirSync(recovery, { recursive: true });
+  if (existsSync(recoveryPath)) throw new Error(`本輪已留存復原檔，禁止覆寫 ${recoveryPath}`);
+
   // Check hard-link support before moving the live file out of the way.
   const probe = join(lock, "probe");
   linkSync(staged, probe);
@@ -75,25 +97,33 @@ function installCandidate(original, bytes) {
   // Capture the file actually at the path, including edits after the last read.
   // Both install and recovery create an absent name only. Never rename over a writer.
   renameSync(sourcePath, previous);
+  let retained = false;
   try {
     assertSameFile(previous, original);
+    // Keep the actual inode, not a copy. Never unlink its last name, even if
+    // another writer recreates the live path before the exclusive install.
+    linkSync(previous, recoveryPath);
+    retained = true;
     linkSync(staged, sourcePath);
   } catch (error) {
     try {
       linkSync(previous, sourcePath);
+      // Installation failed and we restored the live name. Cancel only this
+      // attempt's provisional link so future live edits do not alter recovery.
+      if (retained) rmSync(recoveryPath);
     } catch (recoveryError) {
-      if (recoveryError.code !== "EEXIST" || !readFileSync(previous).equals(original)) {
+      if (recoveryError.code !== "EEXIST" || !retained || !readFileSync(previous).equals(original)) {
         throw new Error(`無法安全復原，保留寫入鎖與 ${previous}。原始錯誤：${error.message}。復原錯誤：${recoveryError.message}`);
       }
-      // Another writer created the live path. The unchanged previous file is archived.
+      // Another writer owns the live path. The displaced file is in recovery.
     }
     rmSync(previous);
     throw error;
   }
-  // A process holding the old file open can still write to it after the move.
   assertSameFile(previous, original);
   rmSync(previous);
   assertSameFile(sourcePath, bytes);
+  assertSameFile(recoveryPath, original);
 }
 
 function applyCandidate(summary, original, events) {
@@ -121,7 +151,10 @@ function applyCandidate(summary, original, events) {
   assertSameFile(candidatePath, bytes);
   assertSameFile(archivePath, original);
   assertSameFile(sourcePath, original);
-  if (changed) installCandidate(original, bytes);
+  if (changed) {
+    summary.recoveryPath = join(recovery, `${summary.runId}.json`);
+    installCandidate(original, bytes, summary.recoveryPath);
+  }
   return changed;
 }
 
@@ -172,12 +205,20 @@ function run(args) {
     const runId = `${taipeiTime(nowMs).replaceAll(":", "")}-${randomUUID()}`;
     return processRun(runId, nowMs, false);
   }
+  if (args[0] === "--check-recovery" && args.length <= 2) {
+    if (args.length === 2) runTime(args[1]);
+    if (existsSync(lock)) throw new Error(`寫入鎖已存在，停止發布。請檢查 ${lock}`);
+    return checkRecovery(args[1]);
+  }
   if (args.length !== 2 || args[0] !== "--apply") {
-    throw new Error("用法：node scripts/archive-events.mjs [--apply RUN_ID]");
+    throw new Error("用法：node scripts/archive-events.mjs [--apply RUN_ID | --check-recovery [RUN_ID]]");
   }
   const runId = args[1];
   const nowMs = runTime(runId);
-  return withWriteLock(runId, () => processRun(runId, nowMs, true));
+  return withWriteLock(runId, () => {
+    checkRecovery();
+    return processRun(runId, nowMs, true);
+  });
 }
 
 try {
