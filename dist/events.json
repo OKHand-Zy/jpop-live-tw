@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T13:07:15+08:00",
+  "updatedAt": "2026-12-14T12:59:59+08:00",
   "events": [
     {
       "id": "kana-boon-taipei-2026-11-15",
@@ -174,7 +174,8 @@
       "url": "https://emergelivehouse2.kktix.cc/events/uhdry",
       "platform": "kktix",
       "salesKind": "釋票重售",
-      "salesNote": "原訂 7 月 10 日，延期至 12 月 14 日。"
+      "salesNote": "原訂 7 月 10 日，延期至 12 月 14 日。官方列一般現場票 NT$2,000，是否仍有票以現場公告為準。",
+      "performanceNote": "19:30 入場，20:00 開演；原票可用。"
     },
     {
       "id": "sokabe-yucheng-2026-12-14",
@@ -667,7 +668,8 @@
       "salesEndAt": "2027-01-17T18:00:00+08:00",
       "venue": "Zepp New Taipei",
       "url": "https://offtimemusic.kktix.cc/events/riria2027",
-      "platform": "kktix"
+      "platform": "kktix",
+      "salesNote": "KKTIX 於 12/14 列 2F 座席、2F 站席及愛心票結束販售；1F 站席以即時售票頁為準。"
     },
     {
       "id": "dygl-2027-01-20",
