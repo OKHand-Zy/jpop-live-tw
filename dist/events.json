@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T12:59:59+08:00",
+  "updatedAt": "2026-12-15T12:59:31+08:00",
   "events": [
     {
       "id": "kana-boon-taipei-2026-11-15",
@@ -685,6 +685,21 @@
       "platform": "kktix"
     },
     {
+      "id": "dogo-debloop-taipei-2027-01-21",
+      "artist": "DOGO、Debloop",
+      "title": "DOGO live in Taipei w/ Debloop",
+      "organizer": "浪漫的工作室",
+      "startsAt": "2027-01-21T20:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-15T12:00:00+08:00",
+      "salesEndAt": "2027-01-21T00:00:00+08:00",
+      "venue": "Revolver",
+      "url": "https://romanticoffice.kktix.cc/events/dogo",
+      "platform": "kktix",
+      "salesNote": "預售 NT$900；現場 NT$1,100，預售售罄不開放現場票。",
+      "performanceNote": "19:30 入場，20:00 開演。"
+    },
+    {
       "id": "science-gate-2027-01-22",
       "artist": "伊藤香奈子、彩音、亜咲花",
       "title": "科學之門 - ITO KANAKO / AYANE / ASAKA Special Live in Taipei",
@@ -748,7 +763,8 @@
       "startsAt": "2027-01-24T18:00:00+08:00",
       "endsAt": null,
       "url": "https://baodaorecords.kktix.cc/events/u58dse",
-      "platform": "kktix"
+      "platform": "kktix",
+      "salesNote": "KKTIX 於 12/15 列全區 VIP 結束販售；全區 GA 與 GA 愛心票狀態以官方售票頁為準。"
     },
     {
       "id": "emi-noda-taipei-2027-01-30",
@@ -841,6 +857,20 @@
       "venue": "The Wall Live House",
       "url": "https://fucooptw.kktix.cc/events/gk7dk3d",
       "platform": "kktix"
+    },
+    {
+      "id": "gateballers-taipei-2027-02-27",
+      "artist": "Gateballers",
+      "title": "日本迷幻搖滾樂團 Gateballers，2027 台北公演",
+      "organizer": "超多毛娛樂 Superfurry Entertainment",
+      "startsAt": "2027-02-27T19:30:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-16T12:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "野地方Wildlab(100臺北市中正區文祥里杭州南路一段147號B1)",
+      "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/40158",
+      "platform": "ibon",
+      "performanceNote": "19:00 入場，19:30 開演。"
     },
     {
       "id": "moi-dix-mois-kaya-taipei-2027-02-28",
@@ -980,6 +1010,19 @@
       "platform": "ticketplus",
       "salesNote": "本場採實名制售票。",
       "soldOut": true
+    },
+    {
+      "id": "anna-tsuchiya-taipei-2027-03-20",
+      "artist": "土屋安娜 ANNA TSUCHIYA",
+      "title": "土屋安娜2027世界巡迴演唱會-台北站",
+      "organizer": "數位至匯",
+      "startsAt": "2027-03-20T18:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-19T12:00:00+08:00",
+      "salesEndAt": "2027-03-20T12:00:00+08:00",
+      "venue": "Legacy Taipei",
+      "url": "https://digitalidea.kktix.cc/events/ccf8600d",
+      "platform": "kktix"
     },
     {
       "id": "mahiru-2027-03-27",
