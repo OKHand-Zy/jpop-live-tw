@@ -1,19 +1,6 @@
 {
-  "updatedAt": "2026-12-15T12:59:31+08:00",
+  "updatedAt": "2026-12-16T12:56:16+08:00",
   "events": [
-    {
-      "id": "kana-boon-taipei-2026-11-15",
-      "artist": "KANA-BOON",
-      "title": "KANA-BOON「CRITICAL HIT PARADE in TAIPEI」",
-      "organizer": "浮現音樂、可以娛樂",
-      "startsAt": "2026-11-15T18:00:00+08:00",
-      "endsAt": null,
-      "salesStartAt": "2026-08-14T12:00:00+08:00",
-      "salesEndAt": null,
-      "venue": "Legacy Taipei 音樂展演空間",
-      "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/39773",
-      "platform": "ibon"
-    },
     {
       "id": "hitorie-2026-11-29",
       "artist": "HITORIE ヒトリエ",
@@ -641,7 +628,8 @@
       "startsAt": "2027-01-16T19:00:00+08:00",
       "endsAt": null,
       "url": "https://welcome-music.kktix.cc/events/7a152f7d",
-      "platform": "kktix"
+      "platform": "kktix",
+      "salesNote": "KKTIX 於 12/16 列有加購與無加購的身障票均結束販售；其他票種以官方售票頁為準。"
     },
     {
       "id": "mono-no-aware-kaohsiung-2027-01-16",
@@ -846,6 +834,21 @@
       "platform": "kktix"
     },
     {
+      "id": "yasuharu-takanashi-far-east-groove-taipei-2027-02-13",
+      "artist": "高梨康治／FAR EAST GROOVE",
+      "title": "YASUHARU TAKANASHI / FAR EAST GROOVE \"GATE TO THE NEW WORLD\" ~TOUR 2027~ IN TAIPEI",
+      "organizer": "宝島制作委員会",
+      "startsAt": "2027-02-13T19:30:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-22T12:00:00+08:00",
+      "salesEndAt": "2027-02-12T23:59:00+08:00",
+      "venue": "MOONDOG",
+      "url": "https://baodaorecords.kktix.cc/events/7ba399bd",
+      "platform": "kktix",
+      "performanceNote": "17:30 入場，19:30 開演。",
+      "salesNote": "GA NT$1,600、VIP NT$3,000、GA 愛心票 NT$800。"
+    },
+    {
       "id": "ryutaro-arimura-2027-02-14",
       "artist": "有村竜太朗",
       "title": "有村竜太朗TOUR 2026-2027「デも/demo #3」in TAIPEI",
@@ -885,6 +888,22 @@
       "url": "https://ticketplus.com.tw/activity/917590f52e04248d395735a3df475c96",
       "platform": "ticketplus",
       "performanceNote": "原訂 2026/10/24、10/25 演出因颱風延期至 2027/02/28。"
+    },
+    {
+      "id": "monster-hunter-orchestra-taipei-2027-03-03",
+      "artist": "和田一樹、長榮交響樂團",
+      "title": "魔物獵人ORCHESTRA CONCERT ～狩獵音樂祭～ IN TAIPEI",
+      "organizer": "大鴻藝術 BIG ART、大福音樂 HAPPY MUSIC",
+      "startsAt": "2027-03-03T19:30:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-21T13:00:00+08:00",
+      "salesEndAt": "2026-12-23T13:00:00+08:00",
+      "venue": "國家兩廳院 國家音樂廳",
+      "url": "https://ticketplus.com.tw/activity/afd1278ba7172397b0a0be1c1af7be09",
+      "platform": "ticketplus",
+      "salesKind": "實名登記抽選",
+      "salesNote": "12/21 13:00 至 12/23 13:00 實名登記抽選；如有餘票，1/13 12:00 一般販售。",
+      "performanceNote": "19:00 入場，19:30 開演。"
     },
     {
       "id": "glay-taipei-2027-03-06",
@@ -994,7 +1013,8 @@
       "startsAt": "2027-03-13T20:00:00+08:00",
       "endsAt": null,
       "url": "https://baodaorecords.kktix.cc/events/943a3c67",
-      "platform": "kktix"
+      "platform": "kktix",
+      "salesNote": "KKTIX 於 12/16 列 SVIP 結束販售；其餘票種以官方售票頁為準。"
     },
     {
       "id": "minami-taipei-2027-03-20",
