@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T12:56:16+08:00",
+  "updatedAt": "2026-12-17T12:59:48+08:00",
   "events": [
     {
       "id": "hitorie-2026-11-29",
@@ -862,6 +862,36 @@
       "platform": "kktix"
     },
     {
+      "id": "nier-orchestra-12026-taipei-2027-02-20",
+      "artist": "Emi Evans、J’Nique Nicole、台北愛樂",
+      "title": "NieR：Orchestra Concert 12026［YoRHa］",
+      "organizer": "東穹國際音樂股份有限公司 54 Entertainment、凡事策劃 Overarching Ideation Ltd.",
+      "startsAt": "2027-02-20T18:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": null,
+      "salesEndAt": null,
+      "venue": "台北國際會議中心大會堂（TICC）",
+      "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/39974",
+      "platform": "ibon",
+      "performanceNote": "原聲歌手 Emi Evans、J’Nique Nicole 現場演唱；預計 17:00 入場。",
+      "soldOut": true
+    },
+    {
+      "id": "nier-orchestra-12026-taipei-2027-02-21",
+      "artist": "Emi Evans、J’Nique Nicole、台北愛樂",
+      "title": "NieR：Orchestra Concert 12026［YoRHa］（追加場）",
+      "organizer": "東穹國際音樂股份有限公司 54 Entertainment、凡事策劃 Overarching Ideation Ltd.",
+      "startsAt": "2027-02-21T14:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-10-21T12:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "台北國際會議中心大會堂（TICC）",
+      "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/39974",
+      "platform": "ibon",
+      "performanceNote": "原聲歌手 Emi Evans、J’Nique Nicole 現場演唱；預計 13:00 入場。",
+      "salesNote": "官方巡演頁標示本場 VIP 完售；其他票種以 ibon 為準。"
+    },
+    {
       "id": "gateballers-taipei-2027-02-27",
       "artist": "Gateballers",
       "title": "日本迷幻搖滾樂團 Gateballers，2027 台北公演",
@@ -1043,6 +1073,20 @@
       "venue": "Legacy Taipei",
       "url": "https://digitalidea.kktix.cc/events/ccf8600d",
       "platform": "kktix"
+    },
+    {
+      "id": "minami-timesick-traveler-taipei-2027-03-21",
+      "artist": "美波 Minami",
+      "title": "Minami \"Timesick Traveler 2027\" Asia Tour in Taipei（追加場）",
+      "organizer": "好玩專賣店、大國文化、好玩國際文化",
+      "startsAt": "2027-03-21T18:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-19T11:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "台北流行音樂中心 表演廳",
+      "url": "https://ticketplus.com.tw/activity/3b0754abc872212b1cadfd4d8cd4f8bd",
+      "platform": "ticketplus",
+      "salesNote": "12/19 11:00 開賣僅適用於 3/21 追加場。"
     },
     {
       "id": "mahiru-2027-03-27",
