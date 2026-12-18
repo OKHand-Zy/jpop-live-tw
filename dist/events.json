@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:59:48+08:00",
+  "updatedAt": "2026-12-18T13:42:34+08:00",
   "events": [
     {
       "id": "hitorie-2026-11-29",
@@ -298,7 +298,9 @@
       "startsAt": "2026-12-20T13:00:00+08:00",
       "endsAt": null,
       "url": "https://welcome-music.kktix.cc/events/g7hy8fr-a01",
-      "platform": "kktix"
+      "platform": "kktix",
+      "salesClosed": true,
+      "salesNote": "午宴獨享席與共賞席均已結束販售；未有全場完售公告。"
     },
     {
       "id": "subaru-shibutani-2026-12-20-1700",
@@ -936,6 +938,20 @@
       "performanceNote": "19:00 入場，19:30 開演。"
     },
     {
+      "id": "wednesday-campanella-taipei-2027-03-05",
+      "artist": "水曜日のカンパネラ",
+      "title": "水曜日のカンパネラ live in Taipei 2027",
+      "organizer": "浪漫的工作室",
+      "venue": "Zepp New Taipei",
+      "salesStartAt": "2026-12-18T12:00:00+08:00",
+      "salesEndAt": "2027-03-05T00:00:00+08:00",
+      "startsAt": "2027-03-05T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://romanticoffice.kktix.cc/events/wednesdaycampanella2027",
+      "platform": "kktix",
+      "performanceNote": "19:00 入場，20:00 開演。"
+    },
+    {
       "id": "glay-taipei-2027-03-06",
       "artist": "GLAY",
       "title": "GLAY Taipei LIVE 2027 “EXOFIRE”",
@@ -1030,7 +1046,8 @@
       "startsAt": "2027-03-13T13:30:00+08:00",
       "endsAt": null,
       "url": "https://baodaorecords.kktix.cc/events/4d8a7ccb",
-      "platform": "kktix"
+      "platform": "kktix",
+      "salesNote": "SVIP 票已結束販售；其他票種依售票頁。"
     },
     {
       "id": "white-jam-2027-03-13",
@@ -1045,6 +1062,20 @@
       "url": "https://baodaorecords.kktix.cc/events/943a3c67",
       "platform": "kktix",
       "salesNote": "KKTIX 於 12/16 列 SVIP 結束販售；其餘票種以官方售票頁為準。"
+    },
+    {
+      "id": "hanabie-taipei-2027-03-19",
+      "artist": "花冷え。 HANABIE.",
+      "title": "HANABIE. ASIA TOUR 2027 – TAIPEI",
+      "organizer": "大發展演",
+      "venue": "SUB LIVE",
+      "salesStartAt": "2026-12-19T12:00:00+08:00",
+      "salesEndAt": "2027-03-18T23:59:00+08:00",
+      "startsAt": "2027-03-19T20:00:00+08:00",
+      "endsAt": null,
+      "url": "https://chihan.kktix.cc/events/k8g4re5",
+      "platform": "kktix",
+      "performanceNote": "19:00 入場，20:00 開演。"
     },
     {
       "id": "minami-taipei-2027-03-20",
@@ -1113,6 +1144,68 @@
       "venue": "Zepp New Taipei",
       "url": "https://ticketplus.com.tw/activity/2f6431aac30afb722f615b9b95aabb0e",
       "platform": "ticketplus"
+    },
+    {
+      "id": "milet-taipei-2027-04-10",
+      "artist": "milet",
+      "title": "milet ASIA TOUR 2027 in TAIPEI",
+      "organizer": "大鴻藝術 BIG ART、超級圓頂 SUPER DOME",
+      "venue": "台北小巨蛋",
+      "salesStartAt": "2026-12-18T12:00:00+08:00",
+      "salesEndAt": "2026-12-22T13:00:00+08:00",
+      "startsAt": "2027-04-10T19:00:00+08:00",
+      "endsAt": null,
+      "url": "https://ticketplus.com.tw/activity/ec7030668c6f3696b611c4e325b2114c",
+      "platform": "ticketplus",
+      "salesKind": "實名登記抽選",
+      "salesNote": "抽選專頁公告 12/18 12:00 至 12/22 13:00；一般售票頁寫 12/18 13:00，暫以抽選專頁為準。12/28 起如有餘票復活抽選；1/13 12:00 如有餘票一般販售。",
+      "performanceNote": "17:30 入場，19:00 開演。"
+    },
+    {
+      "id": "milet-taipei-2027-04-11",
+      "artist": "milet",
+      "title": "milet ASIA TOUR 2027 in TAIPEI",
+      "organizer": "大鴻藝術 BIG ART、超級圓頂 SUPER DOME",
+      "venue": "台北小巨蛋",
+      "salesStartAt": "2026-12-18T12:00:00+08:00",
+      "salesEndAt": "2026-12-22T13:00:00+08:00",
+      "startsAt": "2027-04-11T17:00:00+08:00",
+      "endsAt": null,
+      "url": "https://ticketplus.com.tw/activity/ec7030668c6f3696b611c4e325b2114c",
+      "platform": "ticketplus",
+      "salesKind": "實名登記抽選",
+      "salesNote": "抽選專頁公告 12/18 12:00 至 12/22 13:00；一般售票頁寫 12/18 13:00，暫以抽選專頁為準。12/28 起如有餘票復活抽選；1/13 12:00 如有餘票一般販售。",
+      "performanceNote": "15:30 入場，17:00 開演。"
+    },
+    {
+      "id": "ffxiv-eorzean-symphony-taipei-2027-04-20",
+      "artist": "栗田博文、NSO 國家交響樂團",
+      "title": "FINAL FANTASY XIV ORCHESTRA CONCERT 2027 -Eorzean Symphony- IN TAIPEI",
+      "organizer": "大鴻藝術 BIG ART、大福音樂 HAPPY MUSIC",
+      "venue": "國家兩廳院 國家音樂廳",
+      "salesStartAt": "2026-12-23T12:00:00+08:00",
+      "salesEndAt": null,
+      "startsAt": "2027-04-20T19:30:00+08:00",
+      "endsAt": null,
+      "url": "https://ticketplus.com.tw/activity/3d5d38b9c874254a8ff2e64f43a66be0",
+      "platform": "ticketplus",
+      "salesNote": "12/7 13:00 至 12/9 13:00 實名登記抽選已截止；12/23 12:00 一般販售，實際票況依主辦公告。",
+      "performanceNote": "栗田博文指揮 NSO 國家交響樂團；19:00 入場，19:30 開演。"
+    },
+    {
+      "id": "ffxiv-eorzean-symphony-taipei-2027-04-21",
+      "artist": "栗田博文、NSO 國家交響樂團",
+      "title": "FINAL FANTASY XIV ORCHESTRA CONCERT 2027 -Eorzean Symphony- IN TAIPEI",
+      "organizer": "大鴻藝術 BIG ART、大福音樂 HAPPY MUSIC",
+      "venue": "國家兩廳院 國家音樂廳",
+      "salesStartAt": "2026-12-23T12:00:00+08:00",
+      "salesEndAt": null,
+      "startsAt": "2027-04-21T19:30:00+08:00",
+      "endsAt": null,
+      "url": "https://ticketplus.com.tw/activity/3d5d38b9c874254a8ff2e64f43a66be0",
+      "platform": "ticketplus",
+      "salesNote": "12/7 13:00 至 12/9 13:00 實名登記抽選已截止；12/23 12:00 一般販售，實際票況依主辦公告。",
+      "performanceNote": "栗田博文指揮 NSO 國家交響樂團；19:00 入場，19:30 開演。"
     },
     {
       "id": "aina-the-end-taipei-2027-10-16",
