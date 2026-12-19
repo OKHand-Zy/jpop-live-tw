@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T13:42:34+08:00",
+  "updatedAt": "2026-12-19T13:00:10+08:00",
   "events": [
     {
       "id": "hitorie-2026-11-29",
@@ -848,7 +848,7 @@
       "url": "https://baodaorecords.kktix.cc/events/7ba399bd",
       "platform": "kktix",
       "performanceNote": "17:30 入場，19:30 開演。",
-      "salesNote": "GA NT$1,600、VIP NT$3,000、GA 愛心票 NT$800。"
+      "salesNote": "GA NT$1,350、VIP NT$2,600、GA 愛心票 NT$675。"
     },
     {
       "id": "ryutaro-arimura-2027-02-14",
@@ -1075,7 +1075,8 @@
       "endsAt": null,
       "url": "https://chihan.kktix.cc/events/k8g4re5",
       "platform": "kktix",
-      "performanceNote": "19:00 入場，20:00 開演。"
+      "performanceNote": "19:00 入場，20:00 開演。",
+      "salesNote": "KKTIX 票表顯示愛心票已結束販售；一般站席依票頁。"
     },
     {
       "id": "minami-taipei-2027-03-20",
@@ -1103,7 +1104,8 @@
       "salesEndAt": "2027-03-20T12:00:00+08:00",
       "venue": "Legacy Taipei",
       "url": "https://digitalidea.kktix.cc/events/ccf8600d",
-      "platform": "kktix"
+      "platform": "kktix",
+      "salesNote": "KKTIX 票表顯示 SVIP、VIP 及身障區已結束販售；一般區依票頁。"
     },
     {
       "id": "minami-timesick-traveler-taipei-2027-03-21",
@@ -1176,6 +1178,21 @@
       "salesKind": "實名登記抽選",
       "salesNote": "抽選專頁公告 12/18 12:00 至 12/22 13:00；一般售票頁寫 12/18 13:00，暫以抽選專頁為準。12/28 起如有餘票復活抽選；1/13 12:00 如有餘票一般販售。",
       "performanceNote": "15:30 入場，17:00 開演。"
+    },
+    {
+      "id": "jabberloop-taipei-2027-04-18",
+      "artist": "JABBERLOOP",
+      "title": "JABBERLOOP \"Back to infinite jazz...\" LIVE in TAIPEI",
+      "organizer": "宝島制作委員会",
+      "startsAt": "2027-04-18T18:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-26T14:00:00+08:00",
+      "salesEndAt": "2027-04-17T23:59:00+08:00",
+      "venue": "MOONDOG",
+      "url": "https://baodaorecords.kktix.cc/events/5dec48ea",
+      "platform": "kktix",
+      "salesNote": "GA NT$1,500、VIP NT$2,500、GA 愛心票 NT$750。",
+      "performanceNote": "16:30 入場，18:00 開演。"
     },
     {
       "id": "ffxiv-eorzean-symphony-taipei-2027-04-20",
