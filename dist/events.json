@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T13:00:10+08:00",
+  "updatedAt": "2026-12-20T12:57:29+08:00",
   "events": [
     {
       "id": "hitorie-2026-11-29",
@@ -365,7 +365,8 @@
       "startsAt": "2026-12-21T20:00:00+08:00",
       "endsAt": "2026-12-21T22:00:00+08:00",
       "url": "https://airheadrecords.kktix.cc/events/guiba2026taipei",
-      "platform": "kktix"
+      "platform": "kktix",
+      "salesNote": "預售已截止；主辦列現場票 NT$900，實際數量以現場公告為準。"
     },
     {
       "id": "khaki-sosad-2026-12-23",
@@ -1119,7 +1120,8 @@
       "venue": "台北流行音樂中心 表演廳",
       "url": "https://ticketplus.com.tw/activity/3b0754abc872212b1cadfd4d8cd4f8bd",
       "platform": "ticketplus",
-      "salesNote": "12/19 11:00 開賣僅適用於 3/21 追加場。"
+      "salesNote": "12/19 11:00 開賣僅適用於 3/21 追加場。",
+      "soldOut": true
     },
     {
       "id": "mahiru-2027-03-27",
@@ -1223,6 +1225,21 @@
       "platform": "ticketplus",
       "salesNote": "12/7 13:00 至 12/9 13:00 實名登記抽選已截止；12/23 12:00 一般販售，實際票況依主辦公告。",
       "performanceNote": "栗田博文指揮 NSO 國家交響樂團；19:00 入場，19:30 開演。"
+    },
+    {
+      "id": "jiluka-taipei-2027-05-07",
+      "artist": "JILUKA",
+      "title": "JILUKA : 2027 WORLD TOUR \"HAXARD\" -ASIA- Live In Taipei",
+      "organizer": "icon Promotions",
+      "startsAt": "2027-05-07T19:30:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-20T13:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "The Wall Live House",
+      "url": "https://ticketplus.com.tw/activity/00a4186831d60235180405f03c572a01",
+      "platform": "ticketplus",
+      "salesNote": "VIP NT$3,500、一般預售 NT$1,800、現場票 NT$2,200（以現場供應為準）。",
+      "performanceNote": "VIP 18:00 入場，一般 18:30 入場，19:30 開演。"
     },
     {
       "id": "aina-the-end-taipei-2027-10-16",
