@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T12:57:29+08:00",
+  "updatedAt": "2026-12-21T13:01:13+08:00",
   "events": [
     {
       "id": "hitorie-2026-11-29",
@@ -370,8 +370,8 @@
     },
     {
       "id": "khaki-sosad-2026-12-23",
-      "artist": "Khaki、傷心欲絕",
-      "title": "Khaki x 傷心欲絕 台日巡演 台北站",
+      "artist": "HOME、傷心欲絕",
+      "title": "HOME × 傷心欲絕 台北演出",
       "organizer": "浪漫的工作室",
       "venue": "SUB LIVE",
       "salesStartAt": "2026-10-20T12:00:00+08:00",
@@ -380,7 +380,9 @@
       "endsAt": null,
       "url": "https://romanticoffice.kktix.cc/events/khakisosad",
       "platform": "kktix",
-      "salesClosed": true
+      "salesClosed": true,
+      "performanceNote": "沖繩樂團 HOME 替代原定 Khaki；傷心欲絕照常演出，19:00 入場、20:00 開演。",
+      "salesNote": "原 KKTIX 售票已結束，新陣容票務請查 iNDIEVOX「HOME × 傷心欲絕 台北演出」。若預售未完售，現場票 NT$1,400（現金）；未確認票量。"
     },
     {
       "id": "suwa-nanaka-taipei-2026-12-25-1300",
@@ -1077,7 +1079,8 @@
       "url": "https://chihan.kktix.cc/events/k8g4re5",
       "platform": "kktix",
       "performanceNote": "19:00 入場，20:00 開演。",
-      "salesNote": "KKTIX 票表顯示愛心票已結束販售；一般站席依票頁。"
+      "salesNote": "本次查核 KKTIX 一般站席及愛心票皆顯示結束販售；主辦列現場票 NT$1,800，是否供應以現場公告為準。",
+      "salesClosed": true
     },
     {
       "id": "minami-taipei-2027-03-20",
