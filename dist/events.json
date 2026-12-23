@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T12:56:53+08:00",
+  "updatedAt": "2026-12-23T13:04:46+08:00",
   "events": [
     {
       "id": "chevon-2026-11-29",
@@ -438,7 +438,7 @@
       "url": "https://ticketplus.com.tw/activity/73ed24f36dd62ca2b67a8b266c23df7f",
       "platform": "ticketplus",
       "salesKind": "追加售票",
-      "salesNote": "遠大售票標示完售。後續釋票以售票頁公告為準。",
+      "salesNote": "遠大售票公告兩場完售；TicketPass 受讓登記已截止，12/24 12:00 最後一次既有登記者媒合。第二階段為持票人委託代售，本場登記至 12/25 23:59；零星票券不定時於遠大釋出，未確認即時庫存。",
       "soldOut": true
     },
     {
@@ -482,7 +482,7 @@
       "url": "https://ticketplus.com.tw/activity/73ed24f36dd62ca2b67a8b266c23df7f",
       "platform": "ticketplus",
       "salesKind": "追加售票",
-      "salesNote": "遠大售票標示完售。後續釋票以售票頁公告為準。",
+      "salesNote": "遠大售票公告兩場完售；TicketPass 受讓登記已截止，12/24 12:00 最後一次既有登記者媒合。第二階段為持票人委託代售，本場登記至 12/26 23:59；零星票券不定時於遠大釋出，未確認即時庫存。",
       "soldOut": true
     },
     {
@@ -879,7 +879,7 @@
       "url": "https://fucooptw.kktix.cc/events/dk8l3iu",
       "platform": "kktix",
       "performanceNote": "19:00 入場，20:00 開演。",
-      "salesNote": "單日一般票 NT$2,000、愛心票 NT$1,000；本次查核一般單日票顯示結束販售。另有雙日套票（一般 NT$3,800、Premium NT$6,000），不另計場次；未確認套票庫存。"
+      "salesNote": "單日一般票 NT$2,000 本次未標結束販售；愛心單日票 NT$1,000 結束販售。雙日票頁一般套票 NT$3,800 未標結束販售，Premium 及兩種愛心雙日票已結束販售；實際庫存依票頁。"
     },
     {
       "id": "nier-orchestra-12026-taipei-2027-02-20",
@@ -909,7 +909,7 @@
       "url": "https://fucooptw.kktix.cc/events/f9l3usw",
       "platform": "kktix",
       "performanceNote": "19:00 入場，20:00 開演。",
-      "salesNote": "單日一般票 NT$2,000、愛心票 NT$1,000；本次查核兩種單日票均顯示結束販售。另有雙日套票（一般 NT$3,800、Premium NT$6,000），不另計場次；未確認套票庫存。"
+      "salesNote": "單日一般票 NT$2,000、愛心票 NT$1,000 均顯示結束販售；雙日票頁一般套票 NT$3,800 未標結束販售，Premium 及兩種愛心雙日票已結束販售；實際庫存依票頁。"
     },
     {
       "id": "nier-orchestra-12026-taipei-2027-02-21",
@@ -925,6 +925,21 @@
       "platform": "ibon",
       "performanceNote": "原聲歌手 Emi Evans、J’Nique Nicole 現場演唱；預計 13:00 入場。",
       "salesNote": "官方巡演頁標示本場 VIP 完售；其他票種以 ibon 為準。"
+    },
+    {
+      "id": "kodo-luminance-taipei-2027-02-27",
+      "artist": "鼓童 Kodo",
+      "title": "鼓童 One Earth Tour 2027：Luminance 台灣ツアー",
+      "organizer": "童歡藝術、時藝多媒體、大雲文創",
+      "venue": "臺灣戲曲中心 大表演廳",
+      "salesStartAt": "2026-12-23T12:00:00+08:00",
+      "salesEndAt": null,
+      "startsAt": "2027-02-27T10:30:00+08:00",
+      "endsAt": null,
+      "url": "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JO3L8Q",
+      "platform": "era",
+      "performanceNote": "日本太鼓藝術團體海外巡演，演出約 110 分鐘（含中場休息 20 分鐘）。",
+      "salesNote": "12/17 12:00 會員預購；12/23 12:00 一般販售。票價 NT$600–3,800，實際供應依售票頁。"
     },
     {
       "id": "gateballers-taipei-2027-02-27",
@@ -953,6 +968,21 @@
       "url": "https://ticketplus.com.tw/activity/917590f52e04248d395735a3df475c96",
       "platform": "ticketplus",
       "performanceNote": "原訂 2026/10/24、10/25 演出因颱風延期至 2027/02/28。"
+    },
+    {
+      "id": "kodo-luminance-taichung-2027-02-28",
+      "artist": "鼓童 Kodo",
+      "title": "鼓童 One Earth Tour 2027：Luminance 台灣ツアー",
+      "organizer": "童歡藝術、時藝多媒體、大雲文創",
+      "venue": "臺中市中山堂",
+      "salesStartAt": "2026-12-23T12:00:00+08:00",
+      "salesEndAt": null,
+      "startsAt": "2027-02-28T19:00:00+08:00",
+      "endsAt": null,
+      "url": "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JO3L8Q",
+      "platform": "era",
+      "performanceNote": "日本太鼓藝術團體海外巡演，演出約 110 分鐘（含中場休息 20 分鐘）。",
+      "salesNote": "12/17 12:00 會員預購；12/23 12:00 一般販售。票價 NT$600–3,800，實際供應依售票頁。"
     },
     {
       "id": "monster-hunter-orchestra-taipei-2027-03-03",
@@ -985,6 +1015,21 @@
       "performanceNote": "19:00 入場，20:00 開演。"
     },
     {
+      "id": "kodo-luminance-kaohsiung-2027-03-06-1430",
+      "artist": "鼓童 Kodo",
+      "title": "鼓童 One Earth Tour 2027：Luminance 台灣ツアー",
+      "organizer": "童歡藝術、時藝多媒體、大雲文創",
+      "venue": "衛武營國家藝術文化中心 音樂廳",
+      "salesStartAt": "2026-12-23T12:00:00+08:00",
+      "salesEndAt": null,
+      "startsAt": "2027-03-06T14:30:00+08:00",
+      "endsAt": null,
+      "url": "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JO3L8Q",
+      "platform": "era",
+      "performanceNote": "日本太鼓藝術團體海外巡演，演出約 110 分鐘（含中場休息 20 分鐘）。",
+      "salesNote": "12/17 12:00 會員預購；12/23 12:00 一般販售。票價 NT$600–3,800，實際供應依售票頁。"
+    },
+    {
       "id": "glay-taipei-2027-03-06",
       "artist": "GLAY",
       "title": "GLAY Taipei LIVE 2027 “EXOFIRE”",
@@ -997,6 +1042,21 @@
       "url": "https://tixcraft.com/activity/detail/27_glay",
       "platform": "tixcraft",
       "salesNote": "本場採實名制購票。"
+    },
+    {
+      "id": "kodo-luminance-kaohsiung-2027-03-06-1900",
+      "artist": "鼓童 Kodo",
+      "title": "鼓童 One Earth Tour 2027：Luminance 台灣ツアー",
+      "organizer": "童歡藝術、時藝多媒體、大雲文創",
+      "venue": "衛武營國家藝術文化中心 音樂廳",
+      "salesStartAt": "2026-12-23T12:00:00+08:00",
+      "salesEndAt": null,
+      "startsAt": "2027-03-06T19:00:00+08:00",
+      "endsAt": null,
+      "url": "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JO3L8Q",
+      "platform": "era",
+      "performanceNote": "日本太鼓藝術團體海外巡演，演出約 110 分鐘（含中場休息 20 分鐘）。",
+      "salesNote": "12/17 12:00 會員預購；12/23 12:00 一般販售。票價 NT$600–3,800，實際供應依售票頁。"
     },
     {
       "id": "larc-en-ciel-taipei-2027-03-06",
@@ -1256,7 +1316,7 @@
       "endsAt": null,
       "url": "https://ticketplus.com.tw/activity/3d5d38b9c874254a8ff2e64f43a66be0",
       "platform": "ticketplus",
-      "salesNote": "12/7 13:00 至 12/9 13:00 實名登記抽選已截止；12/23 12:00 一般販售，實際票況依主辦公告。",
+      "salesNote": "12/7 13:00 至 12/9 13:00 實名登記抽選已截止；12/23 12:00 一般販售，主辦同步追加 A、B、C 部分視線不良席，當日不受理以視線不良為由退票；實際票況依售票頁。",
       "performanceNote": "栗田博文指揮 NSO 國家交響樂團；19:00 入場，19:30 開演。"
     },
     {
@@ -1271,7 +1331,7 @@
       "endsAt": null,
       "url": "https://ticketplus.com.tw/activity/3d5d38b9c874254a8ff2e64f43a66be0",
       "platform": "ticketplus",
-      "salesNote": "12/7 13:00 至 12/9 13:00 實名登記抽選已截止；12/23 12:00 一般販售，實際票況依主辦公告。",
+      "salesNote": "12/7 13:00 至 12/9 13:00 實名登記抽選已截止；12/23 12:00 一般販售，主辦同步追加 A、B、C 部分視線不良席，當日不受理以視線不良為由退票；實際票況依售票頁。",
       "performanceNote": "栗田博文指揮 NSO 國家交響樂團；19:00 入場，19:30 開演。"
     },
     {
