@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:04:46+08:00",
+  "updatedAt": "2026-12-24T13:03:24+08:00",
   "events": [
     {
       "id": "chevon-2026-11-29",
@@ -689,7 +689,7 @@
       "venue": "Revolver",
       "url": "https://romanticoffice.kktix.cc/events/dogo",
       "platform": "kktix",
-      "salesNote": "預售 NT$900；現場 NT$1,100，預售售罄不開放現場票。",
+      "salesNote": "預售 NT$900（本次票表未標結束販售）；愛心票 NT$450 結束販售。現場 NT$1,100，預售售罄不開放現場票。",
       "performanceNote": "19:30 入場，20:00 開演。"
     },
     {
@@ -879,7 +879,7 @@
       "url": "https://fucooptw.kktix.cc/events/dk8l3iu",
       "platform": "kktix",
       "performanceNote": "19:00 入場，20:00 開演。",
-      "salesNote": "單日一般票 NT$2,000 本次未標結束販售；愛心單日票 NT$1,000 結束販售。雙日票頁一般套票 NT$3,800 未標結束販售，Premium 及兩種愛心雙日票已結束販售；實際庫存依票頁。"
+      "salesNote": "單日一般票 NT$2,000、愛心票 NT$1,000 均顯示結束販售；雙日票頁 Premium NT$6,000 與一般套票 NT$3,800 本次未標結束販售，兩種愛心雙日票已結束販售；實際庫存依票頁。"
     },
     {
       "id": "nier-orchestra-12026-taipei-2027-02-20",
@@ -909,7 +909,7 @@
       "url": "https://fucooptw.kktix.cc/events/f9l3usw",
       "platform": "kktix",
       "performanceNote": "19:00 入場，20:00 開演。",
-      "salesNote": "單日一般票 NT$2,000、愛心票 NT$1,000 均顯示結束販售；雙日票頁一般套票 NT$3,800 未標結束販售，Premium 及兩種愛心雙日票已結束販售；實際庫存依票頁。"
+      "salesNote": "單日一般票 NT$2,000、愛心票 NT$1,000 均顯示結束販售；雙日票頁 Premium NT$6,000 與一般套票 NT$3,800 本次未標結束販售，兩種愛心雙日票已結束販售；實際庫存依票頁。"
     },
     {
       "id": "nier-orchestra-12026-taipei-2027-02-21",
@@ -997,7 +997,7 @@
       "url": "https://ticketplus.com.tw/activity/afd1278ba7172397b0a0be1c1af7be09",
       "platform": "ticketplus",
       "salesKind": "實名登記抽選",
-      "salesNote": "12/21 13:00 至 12/23 13:00 實名登記抽選；如有餘票，1/13 12:00 一般販售。",
+      "salesNote": "12/21 13:00 至 12/23 13:00 實名登記抽選；12/25 12:00 起公布中選結果（預計 15:00 前通知完畢），12/26 13:00 前結帳。12/28 起如有餘票復活抽選（每日 12:00 起公布，隔日 10:00 前付款）；如有餘票，1/13 12:00 一般販售。以遠大「我的訂單」為準。",
       "performanceNote": "19:00 入場，19:30 開演。"
     },
     {
@@ -1143,6 +1143,21 @@
       "salesNote": "SVIP 票已結束販售；其他票種依售票頁。"
     },
     {
+      "id": "misamo-sakura-festival-kaohsiung-2027-03-13",
+      "artist": "MISAMO",
+      "title": "2027 7-ELEVEN時代櫻花季（3/13）",
+      "organizer": "統一超商股份有限公司、寬寬整合行銷股份有限公司",
+      "venue": "高雄夢時代正對面廣場",
+      "salesStartAt": "2026-12-24T12:00:00+08:00",
+      "salesEndAt": "2027-03-12T23:59:00+08:00",
+      "startsAt": "2027-03-13T15:00:00+08:00",
+      "endsAt": "2027-03-13T22:00:00+08:00",
+      "url": "https://ticket.ibon.com.tw/ActivityInfo/Details/40184",
+      "platform": "ibon",
+      "performanceNote": "3/13 音樂祭官方時段 15:00–22:00；MISAMO（MINA、SANA、MOMO）於當日演出，個別登台時間待公布。",
+      "salesNote": "12/23 12:00–23:59 uniopen 聯名卡優先購；12/24 12:00 全面開賣，預售至 3/12 23:59；實際票況依 ibon。"
+    },
+    {
       "id": "white-jam-2027-03-13",
       "artist": "WHITE JAM",
       "title": "WHITE JAM Live in Taipei",
@@ -1199,7 +1214,7 @@
       "venue": "Legacy Taipei",
       "url": "https://digitalidea.kktix.cc/events/ccf8600d",
       "platform": "kktix",
-      "salesNote": "KKTIX 票表顯示 SVIP、VIP 及身障區已結束販售；一般區依票頁。"
+      "salesNote": "KKTIX 票表顯示 SVIP 及身障區已結束販售；VIP、一般區本次未標結束販售，實際票況依票頁。"
     },
     {
       "id": "minami-taipei-2027-03-20",
@@ -1270,7 +1285,7 @@
       "url": "https://ticketplus.com.tw/activity/ec7030668c6f3696b611c4e325b2114c",
       "platform": "ticketplus",
       "salesKind": "實名登記抽選",
-      "salesNote": "抽選專頁公告 12/18 12:00 至 12/22 13:00；一般售票頁寫 12/18 13:00，暫以抽選專頁為準。12/28 起如有餘票復活抽選；1/13 12:00 如有餘票一般販售。",
+      "salesNote": "抽選專頁公告 12/18 12:00 至 12/22 13:00；一般售票頁寫 12/18 13:00，暫以抽選專頁為準。12/24 12:00 起公布中選結果（預計 15:00 前通知完畢），12/25 13:00 前結帳。12/28 起如有餘票復活抽選（每日 12:00 起公布，隔日 10:00 前付款）；1/13 12:00 如有餘票一般販售。以遠大「我的訂單」為準。",
       "performanceNote": "17:30 入場，19:00 開演。"
     },
     {
@@ -1286,7 +1301,7 @@
       "url": "https://ticketplus.com.tw/activity/ec7030668c6f3696b611c4e325b2114c",
       "platform": "ticketplus",
       "salesKind": "實名登記抽選",
-      "salesNote": "抽選專頁公告 12/18 12:00 至 12/22 13:00；一般售票頁寫 12/18 13:00，暫以抽選專頁為準。12/28 起如有餘票復活抽選；1/13 12:00 如有餘票一般販售。",
+      "salesNote": "抽選專頁公告 12/18 12:00 至 12/22 13:00；一般售票頁寫 12/18 13:00，暫以抽選專頁為準。12/24 12:00 起公布中選結果（預計 15:00 前通知完畢），12/25 13:00 前結帳。12/28 起如有餘票復活抽選（每日 12:00 起公布，隔日 10:00 前付款）；1/13 12:00 如有餘票一般販售。以遠大「我的訂單」為準。",
       "performanceNote": "15:30 入場，17:00 開演。"
     },
     {
