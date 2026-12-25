@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:03:24+08:00",
+  "updatedAt": "2026-12-25T13:00:54+08:00",
   "events": [
     {
       "id": "chevon-2026-11-29",
@@ -438,7 +438,7 @@
       "url": "https://ticketplus.com.tw/activity/73ed24f36dd62ca2b67a8b266c23df7f",
       "platform": "ticketplus",
       "salesKind": "追加售票",
-      "salesNote": "遠大售票公告兩場完售；TicketPass 受讓登記已截止，12/24 12:00 最後一次既有登記者媒合。第二階段為持票人委託代售，本場登記至 12/25 23:59；零星票券不定時於遠大釋出，未確認即時庫存。",
+      "salesNote": "遠大售票曾公告兩場完售；TicketPass 第一階段受讓媒合已結束。第二階段持票人委託代售，本場登記至 12/25 23:59、購買至 12/26 12:00 停售及判定結果；TicketPass 官方首頁公告 12/25 15:00 一般販售，請先完成會員註冊及手機認證。原票面價，實際釋出票券與場次庫存未確認。",
       "soldOut": true
     },
     {
@@ -482,7 +482,7 @@
       "url": "https://ticketplus.com.tw/activity/73ed24f36dd62ca2b67a8b266c23df7f",
       "platform": "ticketplus",
       "salesKind": "追加售票",
-      "salesNote": "遠大售票公告兩場完售；TicketPass 受讓登記已截止，12/24 12:00 最後一次既有登記者媒合。第二階段為持票人委託代售，本場登記至 12/26 23:59；零星票券不定時於遠大釋出，未確認即時庫存。",
+      "salesNote": "遠大售票曾公告兩場完售；TicketPass 第一階段受讓媒合已結束。第二階段持票人委託代售，本場登記至 12/26 23:59、購買至 12/27 12:00 停售及判定結果；TicketPass 官方首頁公告 12/25 15:00 一般販售，請先完成會員註冊及手機認證。原票面價，實際釋出票券與場次庫存未確認。",
       "soldOut": true
     },
     {
@@ -1158,6 +1158,21 @@
       "salesNote": "12/23 12:00–23:59 uniopen 聯名卡優先購；12/24 12:00 全面開賣，預售至 3/12 23:59；實際票況依 ibon。"
     },
     {
+      "id": "little-glee-monster-taipei-2027-03-13",
+      "artist": "Little Glee Monster",
+      "title": "VOICE UP presents Little Glee Monster Taipei Special Live",
+      "organizer": "寬宏藝術經紀股份有限公司",
+      "startsAt": "2027-03-13T19:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2027-01-06T12:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "Legacy Taipei 音樂展演空間",
+      "url": "https://kham.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1K0O8WS",
+      "platform": "kham",
+      "salesNote": "一般門票 NT$2,880，全平面對號入座；1/6 12:00 全面開賣。",
+      "performanceNote": "原訂 2026 年 7 月的台灣專場因颱風延期，3/13 補演；18:00 入場、19:00 開演。"
+    },
+    {
       "id": "white-jam-2027-03-13",
       "artist": "WHITE JAM",
       "title": "WHITE JAM Live in Taipei",
@@ -1214,7 +1229,7 @@
       "venue": "Legacy Taipei",
       "url": "https://digitalidea.kktix.cc/events/ccf8600d",
       "platform": "kktix",
-      "salesNote": "KKTIX 票表顯示 SVIP 及身障區已結束販售；VIP、一般區本次未標結束販售，實際票況依票頁。"
+      "salesNote": "KKTIX 票表顯示 SVIP、VIP 及身障區已結束販售；一般區本次未標結束販售，實際票況依票頁。"
     },
     {
       "id": "minami-taipei-2027-03-20",
