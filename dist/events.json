@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T13:00:54+08:00",
+  "updatedAt": "2026-12-26T13:03:32+08:00",
   "events": [
     {
       "id": "chevon-2026-11-29",
@@ -438,7 +438,7 @@
       "url": "https://ticketplus.com.tw/activity/73ed24f36dd62ca2b67a8b266c23df7f",
       "platform": "ticketplus",
       "salesKind": "追加售票",
-      "salesNote": "遠大售票曾公告兩場完售；TicketPass 第一階段受讓媒合已結束。第二階段持票人委託代售，本場登記至 12/25 23:59、購買至 12/26 12:00 停售及判定結果；TicketPass 官方首頁公告 12/25 15:00 一般販售，請先完成會員註冊及手機認證。原票面價，實際釋出票券與場次庫存未確認。",
+      "salesNote": "遠大售票曾公告兩場完售；TicketPass 12/25 15:00 未付款票券清票後開放一般販售，每場限購 2 張且須包含本人，需完成會員註冊及手機認證；數量與座位不保證。官方另有第二階段持票人委託代售，零星票券不定時於遠大釋出，本場登記至 12/25 23:59、購買至 12/26 12:00 停售及判定結果。實際場次庫存未確認。TicketPass：https://ticketpass.abigart.com/event?id=4ecd5d5a-f3eb-4050-99c0-11d48d044317",
       "soldOut": true
     },
     {
@@ -482,7 +482,7 @@
       "url": "https://ticketplus.com.tw/activity/73ed24f36dd62ca2b67a8b266c23df7f",
       "platform": "ticketplus",
       "salesKind": "追加售票",
-      "salesNote": "遠大售票曾公告兩場完售；TicketPass 第一階段受讓媒合已結束。第二階段持票人委託代售，本場登記至 12/26 23:59、購買至 12/27 12:00 停售及判定結果；TicketPass 官方首頁公告 12/25 15:00 一般販售，請先完成會員註冊及手機認證。原票面價，實際釋出票券與場次庫存未確認。",
+      "salesNote": "遠大售票曾公告兩場完售；TicketPass 12/25 15:00 未付款票券清票後開放一般販售，每場限購 2 張且須包含本人，需完成會員註冊及手機認證；數量與座位不保證。官方另有第二階段持票人委託代售，零星票券不定時於遠大釋出，本場登記至 12/26 23:59、購買至 12/27 12:00 停售及判定結果。實際場次庫存未確認。TicketPass：https://ticketpass.abigart.com/event?id=4ecd5d5a-f3eb-4050-99c0-11d48d044317",
       "soldOut": true
     },
     {
@@ -851,7 +851,7 @@
       "url": "https://baodaorecords.kktix.cc/events/7ba399bd",
       "platform": "kktix",
       "performanceNote": "17:30 入場，19:30 開演。",
-      "salesNote": "GA NT$1,350、VIP NT$2,600、GA 愛心票 NT$675。"
+      "salesNote": "GA NT$1,350、VIP NT$2,600、GA 愛心票 NT$675（KKTIX 票表已標結束販售）；GA、VIP 未標結束販售，實際票況以票頁為準。"
     },
     {
       "id": "ryutaro-arimura-2027-02-14",
@@ -1127,6 +1127,21 @@
       "endsAt": null,
       "url": "https://romanticoffice.kktix.cc/events/oya2027",
       "platform": "kktix"
+    },
+    {
+      "id": "kokia-taipei-2027-03-12",
+      "artist": "KOKIA",
+      "title": "KOKIA 2027 CONCERT 『A SONG BEYOND TIME』 IN TAIPEI",
+      "organizer": "Urbanroot Music 城市之根音樂",
+      "startsAt": "2027-03-12T20:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2027-01-02T12:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "MOONDOG",
+      "url": "https://ticketplus.com.tw/activity/e197a143af5895193c03b10763194cc6",
+      "platform": "ticketplus",
+      "salesNote": "VIP 席 NT$4,600、S 席 NT$3,600、A 席 NT$2,200；1/2 12:00 開賣。",
+      "performanceNote": "19:30 入場，20:00 開演。"
     },
     {
       "id": "shirose-2027-03-13",
