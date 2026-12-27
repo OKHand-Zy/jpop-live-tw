@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T13:03:32+08:00",
+  "updatedAt": "2026-12-27T13:00:00+08:00",
   "events": [
     {
       "id": "chevon-2026-11-29",
@@ -1041,7 +1041,8 @@
       "venue": "臺北流行音樂中心 表演廳",
       "url": "https://tixcraft.com/activity/detail/27_glay",
       "platform": "tixcraft",
-      "salesNote": "本場採實名制購票。"
+      "salesNote": "本場採實名制購票。",
+      "performanceNote": "18:00 入場，19:00 開演。"
     },
     {
       "id": "kodo-luminance-kaohsiung-2027-03-06-1900",
@@ -1071,7 +1072,8 @@
       "url": "https://tixcraft.com/activity/detail/27_35thanniv",
       "platform": "tixcraft",
       "salesKind": "一般售票",
-      "salesNote": "Live Nation Taiwan 會員預售為 2026/12/10 11:00–23:59。"
+      "salesNote": "Live Nation Taiwan 會員預售為 2026/12/10 11:00–23:59。",
+      "performanceNote": "17:30 入場，19:30 開演。"
     },
     {
       "id": "glay-taipei-2027-03-07",
@@ -1085,7 +1087,8 @@
       "venue": "臺北流行音樂中心 表演廳",
       "url": "https://tixcraft.com/activity/detail/27_glay",
       "platform": "tixcraft",
-      "salesNote": "本場採實名制購票。"
+      "salesNote": "本場採實名制購票。",
+      "performanceNote": "17:00 入場，18:00 開演。"
     },
     {
       "id": "koresawa-2027-03-07",
@@ -1113,7 +1116,8 @@
       "url": "https://tixcraft.com/activity/detail/27_35thanniv",
       "platform": "tixcraft",
       "salesKind": "一般售票",
-      "salesNote": "Live Nation Taiwan 會員預售為 2026/12/10 11:00–23:59。"
+      "salesNote": "Live Nation Taiwan 會員預售為 2026/12/10 11:00–23:59。",
+      "performanceNote": "17:30 入場，19:30 開演。"
     },
     {
       "id": "ogre-you-asshole-2027-03-12",
@@ -1346,8 +1350,9 @@
       "venue": "MOONDOG",
       "url": "https://baodaorecords.kktix.cc/events/5dec48ea",
       "platform": "kktix",
-      "salesNote": "GA NT$1,500、VIP NT$2,500、GA 愛心票 NT$750。",
-      "performanceNote": "16:30 入場，18:00 開演。"
+      "salesNote": "GA NT$1,500、VIP NT$2,500、GA 愛心票 NT$750。KKTIX 票表三種票均標示結束販售，未見全場完售公告。",
+      "performanceNote": "16:30 入場，18:00 開演。",
+      "salesClosed": true
     },
     {
       "id": "ffxiv-eorzean-symphony-taipei-2027-04-20",
