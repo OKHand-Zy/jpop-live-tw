@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T13:00:00+08:00",
+  "updatedAt": "2026-12-28T13:04:36+08:00",
   "events": [
     {
       "id": "chevon-2026-11-29",
@@ -527,7 +527,7 @@
     {
       "id": "yoasobi-2027-01-09",
       "artist": "YOASOBI",
-      "title": "YOASOBI ASIA 10-CITY DOME & STADIUM TOUR 2026-2027 超惑星 “SUPER PLANET” IN TAIPEI",
+      "title": "YOASOBI 11-CITY ASIA-OCEANIA TOUR 2026-2027 “超惑星/SUPER PLANET” IN TAIPEI",
       "organizer": "好玩國際文化",
       "startsAt": "2027-01-09T18:00:00+08:00",
       "endsAt": null,
@@ -537,8 +537,9 @@
       "url": "https://ticketplus.com.tw/activity/017266f1d31197001346497774e29b64",
       "platform": "ticketplus",
       "salesKind": "實名登記抽選",
-      "salesNote": "9 月 26 日 11:00 開放一般販售。兩場一般票均已售完。",
-      "soldOut": true
+      "salesNote": "9 月 26 日 11:00 開放一般販售。兩場一般票均已售完。 本場 ibon 機台取票期間：1/2 09:00–1/9 22:00；每筆取票手續費 NT$30（最多4張）。",
+      "soldOut": true,
+      "performanceNote": "15:00 入場，18:00 開演；藝人官網使用 11-CITY 新巡演名稱，遠大票頁保留原 ASIA 10-CITY DOME & STADIUM TOUR 名稱，仍為同一場演出。"
     },
     {
       "id": "himegoto-2027-01-09",
@@ -569,7 +570,7 @@
     {
       "id": "yoasobi-2027-01-10",
       "artist": "YOASOBI",
-      "title": "YOASOBI ASIA 10-CITY DOME & STADIUM TOUR 2026-2027 超惑星 “SUPER PLANET” IN TAIPEI",
+      "title": "YOASOBI 11-CITY ASIA-OCEANIA TOUR 2026-2027 “超惑星/SUPER PLANET” IN TAIPEI",
       "organizer": "好玩國際文化",
       "startsAt": "2027-01-10T18:00:00+08:00",
       "endsAt": null,
@@ -579,8 +580,9 @@
       "url": "https://ticketplus.com.tw/activity/017266f1d31197001346497774e29b64",
       "platform": "ticketplus",
       "salesKind": "實名登記抽選",
-      "salesNote": "9 月 26 日 11:00 開放一般販售。兩場一般票均已售完。",
-      "soldOut": true
+      "salesNote": "9 月 26 日 11:00 開放一般販售。兩場一般票均已售完。 本場 ibon 機台取票期間：1/3 09:00–1/10 22:00；每筆取票手續費 NT$30（最多4張）。",
+      "soldOut": true,
+      "performanceNote": "15:00 入場，18:00 開演；藝人官網使用 11-CITY 新巡演名稱，遠大票頁保留原 ASIA 10-CITY DOME & STADIUM TOUR 名稱，仍為同一場演出。"
     },
     {
       "id": "beams-sound-haus-taipei-2027-01-10",
