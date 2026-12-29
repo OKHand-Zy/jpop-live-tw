@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T13:04:36+08:00",
+  "updatedAt": "2026-12-29T13:00:00+08:00",
   "events": [
     {
       "id": "chevon-2026-11-29",
@@ -496,7 +496,9 @@
       "salesEndAt": "2026-12-29T23:59:00+08:00",
       "venue": "PIPE Live Music",
       "url": "https://ballinglikejay.kktix.cc/events/ed75e5c5",
-      "platform": "kktix"
+      "platform": "kktix",
+      "performanceNote": "18:30 入場，19:00 開演。",
+      "salesNote": "單人預售票 NT$600。"
     },
     {
       "id": "nekoeki-2027-01-06",
@@ -1352,9 +1354,8 @@
       "venue": "MOONDOG",
       "url": "https://baodaorecords.kktix.cc/events/5dec48ea",
       "platform": "kktix",
-      "salesNote": "GA NT$1,500、VIP NT$2,500、GA 愛心票 NT$750。KKTIX 票表三種票均標示結束販售，未見全場完售公告。",
-      "performanceNote": "16:30 入場，18:00 開演。",
-      "salesClosed": true
+      "salesNote": "GA NT$1,500、VIP NT$2,500、GA 愛心票 NT$750。12/29 KKTIX 票表 VIP、GA 恢復販售，GA 愛心票仍標結束販售；實際票況依票頁。",
+      "performanceNote": "16:30 入場，18:00 開演。"
     },
     {
       "id": "ffxiv-eorzean-symphony-taipei-2027-04-20",
