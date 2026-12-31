@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T13:04:43+08:00",
+  "updatedAt": "2026-12-31T13:00:18+08:00",
   "events": [
     {
       "id": "jisoku-36km-taipei-2026-12-05",
@@ -488,6 +488,21 @@
       "platform": "kktix"
     },
     {
+      "id": "rina-kawaguchi-kaohsiung-2027-01-09-noon",
+      "artist": "川口莉奈",
+      "title": "【午場】次元巡航祭 聲優見面會 Vol.1 川口莉奈",
+      "organizer": "夢擊娛樂 Yume Ignite",
+      "startsAt": "2027-01-09T12:30:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-01T18:00:00+08:00",
+      "salesEndAt": "2027-01-09T00:00:00+08:00",
+      "venue": "高雄新光三越左營店 10F活動會館",
+      "url": "https://yumeignite.kktix.cc/events/kawaguchirinanoon",
+      "platform": "kktix",
+      "salesNote": "一般指定席 NT$1,280、VIP NT$2,680、SVIP NT$3,280、身障及陪伴席 NT$600。12/31 官方票表 SVIP 結束販售，其餘未標結束販售；實際票況依票頁。",
+      "performanceNote": "包含 Mini Live、舞台訪談及互動；午、晚場各自獨立售票。"
+    },
+    {
       "id": "idolish7-taipei-2027-01-09-1430",
       "artist": "IDOLiSH7",
       "title": "IDOLiSH7 VISIBLIVE TOUR \"4WARD JOURNEY\" in TAIPEI",
@@ -499,6 +514,21 @@
       "venue": "台北國際會議中心大會堂",
       "url": "https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1IUXJYR",
       "platform": "kham"
+    },
+    {
+      "id": "rina-kawaguchi-kaohsiung-2027-01-09-night",
+      "artist": "川口莉奈",
+      "title": "【晚場】次元巡航祭 聲優見面會 Vol.1 川口莉奈",
+      "organizer": "夢擊娛樂 Yume Ignite",
+      "startsAt": "2027-01-09T17:30:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2026-12-01T18:30:00+08:00",
+      "salesEndAt": "2027-01-09T00:00:00+08:00",
+      "venue": "高雄新光三越左營店 10F活動會館",
+      "url": "https://yumeignite.kktix.cc/events/kawaguchirinanight",
+      "platform": "kktix",
+      "salesNote": "一般指定席 NT$1,280、VIP NT$2,680、SVIP NT$3,280、身障及陪伴席 NT$600。晚場身障及陪伴席 12/1 18:00 啟售，一般及 VIP 18:30。12/31 官方票表 SVIP 結束販售，其餘未標結束販售；實際票況依票頁。",
+      "performanceNote": "包含 Mini Live、舞台訪談及互動；午、晚場各自獨立售票。"
     },
     {
       "id": "yoasobi-2027-01-09",
@@ -572,7 +602,8 @@
       "venue": "Legacy Taipei 傳 音樂展演空間",
       "url": "https://romanticoffice.kktix.cc/events/soundhausbybeams",
       "platform": "kktix",
-      "salesNote": "預售至 1 月 10 日 00:00；如預售售罄，不開放現場票。"
+      "salesNote": "預售至 1 月 10 日 00:00；如預售售罄，不開放現場票。 12/31 官方票表愛心票結束販售，預售票未標截止；實際票況依票頁。",
+      "performanceNote": "18:00 入場、19:00 開演。STUTS 樂團編制演出，嘉賓 Chinza DOPENESS、Campanella、Julia Wu，另有 9m88 演出。"
     },
     {
       "id": "tadekui-dsps-2027-01-14",
@@ -1019,7 +1050,7 @@
       "venue": "臺北流行音樂中心 表演廳",
       "url": "https://tixcraft.com/activity/detail/27_glay",
       "platform": "tixcraft",
-      "salesNote": "本場採實名制購票。",
+      "salesNote": "本場採實名制購票。 12/31 23:59（台灣時間）前購買 NT$5,800 票種者符合親簽海報抽選資格，每場抽 100 名；非一般售票截止，實際票況依售票頁。",
       "performanceNote": "18:00 入場，19:00 開演。"
     },
     {
@@ -1065,7 +1096,7 @@
       "venue": "臺北流行音樂中心 表演廳",
       "url": "https://tixcraft.com/activity/detail/27_glay",
       "platform": "tixcraft",
-      "salesNote": "本場採實名制購票。",
+      "salesNote": "本場採實名制購票。 12/31 23:59（台灣時間）前購買 NT$5,800 票種者符合親簽海報抽選資格，每場抽 100 名；非一般售票截止，實際票況依售票頁。",
       "performanceNote": "17:00 入場，18:00 開演。"
     },
     {
@@ -1376,6 +1407,21 @@
       "platform": "ticketplus",
       "salesNote": "VIP NT$3,500、一般預售 NT$1,800、現場票 NT$2,200（以現場供應為準）。",
       "performanceNote": "VIP 18:00 入場，一般 18:30 入場，19:30 開演。"
+    },
+    {
+      "id": "konomi-suzuki-taipei-2027-05-08",
+      "artist": "鈴木このみ",
+      "title": "Konomi Suzuki Asia Tour 2027 in Taipei",
+      "organizer": "杜葳廣告股份有限公司",
+      "startsAt": "2027-05-08T17:00:00+08:00",
+      "endsAt": null,
+      "salesStartAt": "2027-01-08T18:00:00+08:00",
+      "salesEndAt": null,
+      "venue": "Zepp New Taipei",
+      "url": "https://ticketplus.com.tw/activity/2a8a707f6e1e604cd8662a5740df2a49",
+      "platform": "ticketplus",
+      "salesNote": "一樓 A 區 NT$3,200、B 區 NT$2,800、二樓 NT$3,000，均為選購指定座位；遠大售票及 7-11 ibon 機台販售。",
+      "performanceNote": "16:00 入場、17:00 開演；鈴木このみ with Band。"
     },
     {
       "id": "aina-the-end-taipei-2027-10-16",
